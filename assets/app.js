@@ -63,12 +63,41 @@
   bar.innerHTML =
     `<button data-a="menu" title="Show / hide the menu (M)">☰</button>` +
     `<span class="title">${mod ? "Module " + mod.n + " · " + mod.t : document.title}</span>` +
-    (screens.length ? `<button data-a="prev" title="Previous (←)">←</button><span class="count"></span><button data-a="next" title="Next (→)">→</button>` : "") +
+    (screens.length ? `<button class="step" data-a="prev" title="Previous (←)"></button><span class="count"></span><button class="step primary" data-a="next" title="Next (→ or Space)"></button>` : "") +
     `<button data-a="notes" title="Trainer notes (N)">Notes</button>` +
     `<button data-a="theme" title="Light / dark (D)">◐</button>`;
   main.before(bar);
 
   // ---- Screens ----
+  // Previous / next cross over into the neighbouring module at either end.
+  const ready = MODULES.filter(m => m.ready && cur !== null);
+  const before = ready.filter(m => m.n < cur).pop();
+  const after = ready.find(m => m.n > cur);
+
+  // Sub-pages of the open module, listed under it in the sidebar.
+  let subList = null;
+  const modLink = nav.querySelector("a.cur");
+  if (modLink && screens.length) {
+    subList = document.createElement("ol");
+    subList.className = "sub";
+    screens.forEach((s, k) => {
+      const li = document.createElement("li"), a = document.createElement("a");
+      const h = s.querySelector("h1, h2");
+      a.href = "#s" + (k + 1);
+      a.textContent = k === 0 ? "Overview" : h ? h.textContent.trim() : "Screen " + (k + 1);
+      li.append(a);
+      subList.append(li);
+    });
+    modLink.after(subList);
+    modLink.setAttribute("aria-expanded", "true");
+    // A second click on the open module folds or unfolds its sub-pages.
+    modLink.addEventListener("click", e => {
+      e.preventDefault();
+      subList.hidden = !subList.hidden;
+      modLink.setAttribute("aria-expanded", String(!subList.hidden));
+    });
+  }
+
   let idx = 0;
   function show(i) {
     if (!screens.length) return;
@@ -77,6 +106,23 @@
     bar.querySelector(".count").textContent = `${idx + 1} / ${screens.length}`;
     history.replaceState(null, "", "#s" + (idx + 1));
     main.scrollTop = 0;
+
+    const first = idx === 0, last = idx === screens.length - 1;
+    const prevBtn = bar.querySelector('[data-a="prev"]'), nextBtn = bar.querySelector('[data-a="next"]');
+    prevBtn.textContent = first && before ? "← Previous module" : "← Previous";
+    nextBtn.textContent = last && after ? "Next module →" : "Next →";
+    prevBtn.disabled = first && !before;
+    nextBtn.disabled = last && !after;
+    bar.style.setProperty("--progress", (idx + 1) / screens.length);
+
+    if (subList) {
+      subList.querySelectorAll("a").forEach((a, k) => a.classList.toggle("here", k === idx));
+      const here = subList.querySelector("a.here");
+      // Keep the highlighted line visible without scrolling the page itself.
+      const r = here.getBoundingClientRect(), box = nav.getBoundingClientRect();
+      if (r.bottom > box.bottom) nav.scrollTop += r.bottom - box.bottom + 8;
+      else if (r.top < box.top) nav.scrollTop -= box.top - r.top + 8;
+    }
   }
   if (screens.length) {
     const next = MODULES.find(m => m.ready && cur !== null && m.n > cur);
@@ -91,8 +137,14 @@
 
   const actions = {
     menu() { store.set("nav", body.classList.toggle("nav-hidden") ? "hidden" : "shown"); },
-    prev() { show(idx - 1); },
-    next() { show(idx + 1); },
+    prev() {
+      if (idx > 0) show(idx - 1);
+      else if (before) location.href = `${root}modules/${before.f}#s999`;   // clamped to its last screen
+    },
+    next() {
+      if (idx < screens.length - 1) show(idx + 1);
+      else if (after) location.href = `${root}modules/${after.f}`;
+    },
     notes() { bar.querySelector('[data-a="notes"]').classList.toggle("on", body.classList.toggle("show-notes")); },
     theme: toggleTheme
   };
@@ -101,9 +153,11 @@
     if (a) actions[a]();
   });
   document.addEventListener("keydown", e => {
-    // Leave the keyboard alone while the trainer is driving a slider, button or fold-out.
-    if (e.target.closest("input, select, textarea, button, summary") || e.ctrlKey || e.altKey || e.metaKey) return;
+    // Leave the keyboard alone while the trainer is driving a slider or fold-out.
+    // A focused button keeps Space (it presses it) but not the arrows.
+    if (e.target.closest("input, select, textarea, summary") || e.ctrlKey || e.altKey || e.metaKey) return;
     const k = e.key;
+    if (k === " " && e.target.closest("button")) return;
     if (k === "ArrowRight" || k === "PageDown" || k === " ") { actions.next(); e.preventDefault(); }
     else if (k === "ArrowLeft" || k === "PageUp") { actions.prev(); e.preventDefault(); }
     else if (k === "n" || k === "N") actions.notes();
