@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Anti-roll bars — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="5">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 5</p>
+  <h1>Anti-roll bars</h1>
+  <p class="lead">A bar that does nothing in a straight line and everything in a corner. It limits roll, and above all it is the main tool for setting the car's balance.</p>
+  <ul>
+    <li>Roll stiffness without ride stiffness</li>
+    <li>How much roll: the roll gradient</li>
+    <li>Front against rear: the balance tool</li>
+    <li>Simulator: bars, load transfer and understeer</li>
+    <li>What the bar costs in comfort</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>A spring that only works in roll</h2>
+  <p>An <span class="term">anti-roll bar</span> is a <span class="term">torsion bar</span> across the car, held to the body and linked to both wheels of an axle.</p>
+  <div class="cols">
+    <div class="card c1"><h3>Both wheels move together</h3><p>The bar simply turns in its mounts. No force. The ride over a full-width bump is unchanged.</p></div>
+    <div class="card c2"><h3>The wheels move in opposition</h3><p>The bar is twisted and pushes back. This is what happens in <span class="term">roll</span>.</p></div>
+    <div class="card c3"><h3>One wheel moves alone</h3><p>The bar is twisted by half as much. It adds stiffness, and it passes part of the input to the other side.</p></div>
+  </div>
+  <p>That is the answer to the question left open in module 4: roll can be controlled without stiffening the springs.</p>
+</section>
+
+<section class="screen">
+  <h2>How much roll?</h2>
+  <p>The <span class="term">roll gradient</span> says how many degrees the body leans per g of lateral acceleration.</p>
+  <table>
+    <tr><th>Type of car</th><th>Roll gradient</th></tr>
+    <tr><td>Soft comfort car</td><td class="num">6 – 7 °/g</td></tr>
+    <tr><td>Typical saloon</td><td class="num">4 – 5 °/g</td></tr>
+    <tr><td>Sporty road car</td><td class="num">2 – 3 °/g</td></tr>
+  </table>
+  <p>Our saloon on its springs alone would roll about 7 °/g. The bars bring it to 4.5.</p>
+  <details class="eq"><summary>Roll angle in steady cornering</summary>
+    <p class="formula">\[ \varphi = \frac{m_s \, a_y \, h_a}{K_\varphi - m_s \, g \, h_a} \]</p>
+    <p>\(m_s\) is the sprung mass, \(h_a\) the height of its centre of gravity above the roll axis, and \(K_\varphi\) the total roll stiffness of springs and bars, front plus rear. The term subtracted below accounts for the weight of the leaning body pulling it further over.</p>
+  </details>
+  <aside class="note">Some roll is wanted: it tells the driver how hard the car is cornering. A car that corners completely flat gives no warning before the grip runs out.</aside>
+</section>
+
+<section class="screen">
+  <h2>Front against rear</h2>
+  <p>The total <span class="term">load transfer</span> in a corner is fixed by mass, centre of gravity height and track. What can be chosen is how it is split between the axles: each axle takes a share in proportion to its <span class="term">roll stiffness</span>.</p>
+  <p>Then module 1 applies: an axle whose two tyres are loaded more unequally grips less.</p>
+  <p class="big">Stiffen the front: more understeer. Stiffen the rear: less understeer.</p>
+  <ul>
+    <li>The effect is small in gentle driving and grows towards the limit, because <span class="term">load sensitivity</span> grows with the load difference.</li>
+    <li>The bars are therefore the tool for <span class="term">limit handling</span>. Everyday balance comes mostly from tyres and compliance.</li>
+  </ul>
+  <aside class="note">A reliable way to remember it: the stiffer end works its outside tyre harder, so that end gives up first.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: bars and balance</h2>
+  <div data-sim="roll"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li><b>Springs only</b>: read the roll gradient, then return to <b>as tuned</b>.</li>
+      <li><b>Much stiffer rear beam</b>: the understeer curve drops, most of all at high lateral acceleration. Look at the inside rear tyre load. The grip limit rises a little, because the front axle is relieved.</li>
+      <li><b>Much stiffer front bar</b>: the opposite. More understeer, for almost the same roll angle as the previous case.</li>
+      <li>Find a pair of settings with the same roll gradient as the tuned saloon but a different balance.</li>
+    </ol>
+  </details>
+  <aside class="note">Only the tyres' load sensitivity is modelled here. Compliance steer and roll steer, which give most of the everyday understeer, are left out so that the effect of the bars can be seen alone. Tyre model as in module 1: shapes are right, numbers are indicative.</aside>
+</section>
+
+<section class="screen">
+  <h2>On our saloon</h2>
+  <div class="cols">
+    <div class="card"><h3>Front: a separate bar</h3>
+      <ul>
+        <li>Diameter sets the stiffness, to the fourth power: 10 % thicker is 46 % stiffer</li>
+        <li>Linked to the strut for a good motion ratio</li>
+        <li>Too stiff on a front-wheel-drive car: the inside wheel unloads and spins under power</li>
+      </ul></div>
+    <div class="card"><h3>Rear: the beam itself</h3>
+      <ul>
+        <li>The <span class="term">twist beam</span>'s cross-member twists in roll: it is the anti-roll bar</li>
+        <li>Stiffness set by the shape and thickness of its section, sometimes with a bar welded inside</li>
+        <li>Changing it means new tooling: decided early, in a few variants</li>
+      </ul></div>
+  </div>
+  <details class="eq"><summary>Stiffness of a round bar</summary>
+    <p class="formula">\[ k \propto \frac{d^4}{L} \]</p>
+    <p>Twisting stiffness grows with the fourth power of the diameter \(d\) and falls with the working length \(L\).</p>
+  </details>
+  <aside class="note">Front-wheel-drive saloons and hot hatches often run a stiff rear on purpose. It keeps the inside front wheel loaded for traction and makes the car turn in keenly; lifting an inside rear wheel in a tight corner is the visible sign.</aside>
+</section>
+
+<section class="screen">
+  <h2>What the bar costs</h2>
+  <ul>
+    <li><b><span class="term">Single-wheel bump</span></b>: a pothole on one side twists the bar. The wheel feels stiffer, and part of the input is sent across to the other wheel.</li>
+    <li><b><span class="term">Head toss</span></b>: on a road that is uneven left to right, the body is rocked from side to side. Passengers' heads follow.</li>
+    <li><b>No damping of its own</b>: the bar is a pure spring. More bar needs more roll damping, which comes from the dampers.</li>
+    <li><b>Links and bushings</b>: any slack or friction there delays the bar and is felt in the steering just off centre.</li>
+  </ul>
+  <p>The usual split: springs chosen for ride, bars added for roll, and the front-to-rear ratio of the bars adjusted last for balance.</p>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>Softer bars</th><th>Stiffer bars</th></tr>
+    <tr><td>Roll in corners</td><td>More</td><td>Less</td></tr>
+    <tr><td>Response to steering</td><td>Progressive</td><td>Immediate</td></tr>
+    <tr><td>Ride on uneven roads</td><td>Wheels act independently</td><td>Side-to-side rocking</td></tr>
+    <tr><td>Traction out of corners</td><td>Better</td><td>Inside wheel unloads</td></tr>
+    <tr><td>Balance at the limit</td><td colspan="2">Set by the front-to-rear ratio, not by the total</td></tr>
+  </table>
+  <p>For our saloon: about 4.5 °/g, with a little under 60 % of the roll stiffness at the front.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>The test driver reports too much understeer near the limit, with good roll control. What do you try first?</summary>
+    <p>Move roll stiffness rearwards while keeping the total: a softer front bar with a stiffer rear, so the roll gradient stays the same.</p></details>
+  <details class="quiz"><summary>Why does a bar not affect the ride over a speed bump taken straight?</summary>
+    <p>Both wheels rise together, so the bar turns in its mounts without being twisted.</p></details>
+  <details class="quiz"><summary>You fit a front bar 10 % larger in diameter. How much stiffer is it?</summary>
+    <p>\(1.1^4 \approx 1.46\): 46 % stiffer.</p></details>
+  <details class="quiz"><summary>Why is the bars' effect on balance stronger at 0.8 g than at 0.3 g?</summary>
+    <p>The tyre's grip falls away from the proportional line more and more as load rises. At small load differences the loss is negligible; at large ones it is not.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/tyre.js"></script>
+<script src="../assets/sim/roll.js"></script>
+</body>
+</html>

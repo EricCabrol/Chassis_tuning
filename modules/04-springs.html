@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · Springs — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="4">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 4</p>
+  <h1>Springs</h1>
+  <p class="lead">The spring carries the car and sets how fast the body moves on it. It is the foundation of ride comfort, and everything tuned afterwards is built on it.</p>
+  <ul>
+    <li>Spring rate versus wheel rate</li>
+    <li>Ride frequency: the one number to remember</li>
+    <li>Simulator: one corner of the car over a kerb</li>
+    <li>Front versus rear, empty versus laden</li>
+    <li>What the spring does to handling, and what it costs</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Three jobs</h2>
+  <div class="cols">
+    <div class="card c1"><h3>Carry the car</h3><p>The spring holds up the <span class="term">sprung mass</span> and sets the <span class="term">ride height</span>.</p></div>
+    <div class="card c2"><h3>Set the frequency</h3><p>Body mass and spring stiffness together give the <span class="term">ride frequency</span>.</p></div>
+    <div class="card c3"><h3>Share the travel</h3><p>It decides how much <span class="term">suspension travel</span> is left for bumps, load and cornering.</p></div>
+  </div>
+  <p>A spring stores energy and gives it all back. It does not stop a movement: that is the <span class="term">damper</span>'s job, in module 7.</p>
+  <aside class="note">Coil springs on our saloon at both ends. Leaf springs, torsion bars and air springs do the same three jobs; air springs add the ability to keep ride height constant under load.</aside>
+</section>
+
+<section class="screen">
+  <h2>Spring rate is not wheel rate</h2>
+  <p>The <span class="term">spring rate</span> is what you measure on the spring alone. The <span class="term">wheel rate</span> is the stiffness felt at the wheel, and it is the one the car responds to.</p>
+  <p>Between the two sits the <span class="term">motion ratio</span>: how far the spring moves when the wheel moves 1 mm.</p>
+  <ul>
+    <li><span class="term">MacPherson strut</span>: the spring sits almost on the wheel. Ratio close to 1.</li>
+    <li><span class="term">Twist beam</span>: the spring often sits on the arm, ahead of or inboard of the wheel. Ratio clearly below 1.</li>
+  </ul>
+  <details class="eq"><summary>Why the ratio is squared</summary>
+    <p class="formula">\[ k_\text{wheel} = k_\text{spring} \times MR^2 \]</p>
+    <p>The ratio acts twice: the spring moves less than the wheel, so it produces less force, and that force then acts on the wheel through the same lever. With \(MR = 0.7\), a 40 N/mm spring gives only \(40 \times 0.7^2 \approx 20\) N/mm at the wheel.</p>
+  </details>
+  <aside class="note">Classic beginner mistake: comparing spring rates between two cars with different suspensions. Always compare wheel rates, or better, ride frequencies.</aside>
+</section>
+
+<section class="screen">
+  <h2>Ride frequency</h2>
+  <div class="cols">
+    <div>
+      <p>Push down on a corner of the car and let go. The body bounces at its <span class="term">ride frequency</span>. Because it accounts for both stiffness and mass, it lets you compare any two cars.</p>
+      <table>
+        <tr><th>Type of car</th><th>Ride frequency</th><th><span class="term">Static deflection</span></th></tr>
+        <tr><td>Comfort saloon</td><td class="num">1.0 – 1.3 Hz</td><td class="num">250 – 150 mm</td></tr>
+        <tr><td>Sporty road car</td><td class="num">1.4 – 2.0 Hz</td><td class="num">125 – 60 mm</td></tr>
+        <tr><td>Racing car with downforce</td><td class="num">3 Hz and more</td><td class="num">under 30 mm</td></tr>
+      </table>
+    </div>
+    <div>
+      <details class="eq" open><summary>The two formulas</summary>
+        <p class="formula">\[ f = \frac{1}{2\pi} \sqrt{\frac{k_\text{wheel}}{m_s}} \]</p>
+        <p class="formula">\[ f = \frac{1}{2\pi} \sqrt{\frac{g}{\delta}} \]</p>
+        <p>\(m_s\) is the sprung mass on that wheel. \(\delta\) is the static deflection: how far the spring is compressed by the weight it carries. The second form needs no mass and no stiffness.</p>
+        <p>At 1.2 Hz, \(\delta \approx 170\) mm. At 1.8 Hz, \(\delta \approx 77\) mm.</p>
+      </details>
+    </div>
+  </div>
+  <p>Frequency goes with the square root of stiffness. To raise it by 25 %, the spring must be 56 % stiffer.</p>
+  <aside class="note">The static deflection picture is powerful: a comfortable saloon is sitting on 15 to 20 cm of compressed spring. That is why soft cars need long suspension travel and sag so visibly when loaded.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: one corner over a kerb</h2>
+  <div data-sim="quarter-car"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li><b>Saloon · front</b>: count the body oscillations. A little more than one per second.</li>
+      <li>Double the wheel rate from 19 to 38 N/mm. The frequency rises by about 40 %, not 100 %.</li>
+      <li>Keep 38 N/mm and watch the damping ratio: it has dropped. The same damper is now too weak for the spring.</li>
+      <li>Compare <b>rear, empty</b> and <b>rear, laden</b>: same spring, very different car.</li>
+      <li>On the lower chart, find the two peaks: the body near 1 Hz and the wheel near 12 Hz.</li>
+    </ol>
+  </details>
+  <aside class="note">The model is linear: no bump stops, no friction, a damper with the same force in both directions. Those come in modules 6 and 7, on this same simulator. The dashed line is always the front saloon preset. The ride frequency shown here is a few percent lower than the simple formula gives, because the simulator counts the tyre as a second spring in series.</aside>
+</section>
+
+<section class="screen">
+  <h2>Front and rear: flat ride</h2>
+  <p>The front wheels hit a bump first; the rear wheels follow a moment later. If both ends bounced at the same frequency, they would stay out of step and the car would <span class="term">pitch</span> back and forth.</p>
+  <p>Setting the rear frequency 10 to 20 % higher lets the rear catch up with the front. The pitching quickly turns into a simple <span class="term">heave</span>, which passengers tolerate much better. This is called <span class="term">flat ride</span>.</p>
+  <table>
+    <tr><th>Reference saloon</th><th>Front</th><th>Rear, empty</th></tr>
+    <tr><td>Sprung mass per corner</td><td class="num">330 kg</td><td class="num">270 kg</td></tr>
+    <tr><td>Wheel rate</td><td class="num">19 N/mm</td><td class="num">21 N/mm</td></tr>
+    <tr><td>Ride frequency</td><td class="num">≈ 1.2 Hz</td><td class="num">≈ 1.4 Hz</td></tr>
+  </table>
+  <details class="eq"><summary>How late is the rear axle?</summary>
+    <p class="formula">\[ \Delta t = \frac{L}{V} \]</p>
+    <p>With wheelbase \(L\) and speed \(V\). At 90 km/h (25 m/s) with a 2.65 m wheelbase: \(\Delta t \approx 0.11\) s, about one eighth of a body oscillation. The delay depends on speed, so flat ride can only be right around one chosen speed.</p>
+  </details>
+  <aside class="note">Sports cars often break this rule and run the front stiffer than the rear, for handling balance and traction. Keep that for Part 2.</aside>
+</section>
+
+<section class="screen">
+  <h2>Empty and laden</h2>
+  <p>Passengers and luggage sit mostly over the rear axle. On a compact saloon the rear sprung mass can grow by half between driver-only and fully <span class="term">laden</span>. The spring does not change.</p>
+  <table>
+    <tr><th>Rear corner, 21 N/mm</th><th>Empty</th><th>Laden</th></tr>
+    <tr><td>Sprung mass</td><td class="num">270 kg</td><td class="num">420 kg</td></tr>
+    <tr><td>Ride frequency</td><td class="num">≈ 1.4 Hz</td><td class="num">≈ 1.1 Hz</td></tr>
+    <tr><td>Ride height</td><td class="num">reference</td><td class="num">≈ 70 mm lower</td></tr>
+  </table>
+  <ul>
+    <li>The rear is tuned on the firm side when empty, so that it is still acceptable when laden.</li>
+    <li>70 mm is most of the available travel: when laden, the car is already resting on its <span class="term">bump stops</span>.</li>
+    <li>The front barely changes, so the flat-ride relationship is lost when the car is full.</li>
+  </ul>
+  <aside class="note">This is the bridge to module 6. On a modern saloon the bump stop is not an emergency device: it is a second spring that is in use for a large part of the car's life.</aside>
+</section>
+
+<section class="screen">
+  <h2>What springs do to handling</h2>
+  <ul>
+    <li><b>Roll</b>: the springs of an axle resist <span class="term">roll</span>. Stiffer springs, less lean.</li>
+    <li><b>Pitch</b>: they also resist <span class="term">dive</span> under braking and <span class="term">squat</span> under acceleration.</li>
+    <li><b>Geometry</b>: less body movement means the wheels stay closer to their designed <span class="term">camber</span> and <span class="term">toe</span>.</li>
+    <li><b>Grip on rough roads</b>: a stiffer spring makes the tyre load vary more over bumps, and a tyre with a varying load grips less.</li>
+  </ul>
+  <p class="big">Springs could control roll on their own. The price would be paid in ride comfort on every straight road.</p>
+  <p>That is why roll gets its own component, the <span class="term">anti-roll bar</span>, in module 5.</p>
+  <details class="eq"><summary>Roll stiffness from the springs of one axle</summary>
+    <p class="formula">\[ K_\varphi = \frac{k_\text{wheel} \, t^2}{2} \]</p>
+    <p>With track \(t\). Front axle: \( \dfrac{19\,000 \times 1.55^2}{2} \approx 22\,800 \) N·m/rad, or about 400 N·m per degree of roll.</p>
+  </details>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>Softer spring</th><th>Stiffer spring</th></tr>
+    <tr><td>Ride on undulations</td><td>Calmer, lower accelerations</td><td>Busier, more abrupt</td></tr>
+    <tr><td>Body movement</td><td>More roll, dive and squat</td><td>Flatter, more immediate</td></tr>
+    <tr><td>Travel needed</td><td>Long; large sag when laden</td><td>Short; a lower car is possible</td></tr>
+    <tr><td>Steering response</td><td>More progressive</td><td>Sharper</td></tr>
+    <tr><td>Grip on a bumpy road</td><td>Better</td><td>Worse</td></tr>
+    <tr><td>Damper needed</td><td>Lighter</td><td>Stronger, to keep the same damping ratio \(\zeta\)</td></tr>
+  </table>
+  <p>For our saloon: about 1.2 Hz front and 1.4 Hz rear when empty. These two numbers are fixed first; the anti-roll bars, bump stops and dampers are then tuned around them.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>The target wheel rate is 19 N/mm and the motion ratio is 0.95. Which spring rate do you order?</summary>
+    <p>\( 19 / 0.95^2 \approx 21 \) N/mm.</p></details>
+  <details class="quiz"><summary>You want to raise the ride frequency from 1.2 to 1.5 Hz. By how much must the wheel rate increase?</summary>
+    <p>\( (1.5 / 1.2)^2 \approx 1.56 \), so 56 % stiffer. And the damper must be re-tuned to match.</p></details>
+  <details class="quiz"><summary>Why is the rear ride frequency usually set higher than the front?</summary>
+    <p>The rear axle meets each bump later. A faster rear catches up with the front, so the car heaves instead of pitching.</p></details>
+  <details class="quiz"><summary>A customer fills the boot. Name three things that change.</summary>
+    <p>The rear sits lower, its ride frequency drops, and the rear suspension works on its bump stops. Also: the weight split moves rearwards, which changes the handling balance.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/quarter-car.js"></script>
+</body>
+</html>

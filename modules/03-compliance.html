@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Elasto-kinematics — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="3">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 3</p>
+  <h1>Elasto-kinematics</h1>
+  <p class="lead">Real suspension joints are made of rubber. Under load the wheel moves a little, and steers a little. Deciding where it may move, and where it must not, is the quiet centre of chassis tuning.</p>
+  <ul>
+    <li>Why there is rubber in the suspension</li>
+    <li>The conflict: soft along the car, stiff across it</li>
+    <li>Compliance steer, front and rear</li>
+    <li>The twist beam's particular problem</li>
+    <li>Simulator: steering response of the whole car</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Why rubber?</h2>
+  <p>A suspension with metal ball joints everywhere would be precise, and unbearable: every impact and every tyre vibration would reach the cabin.</p>
+  <p>Rubber <span class="term">bushings</span> at the pivots filter those inputs. The price is <span class="term">compliance</span>: under force the wheel no longer follows the pure geometry of module 2.</p>
+  <ul>
+    <li>Kinematics: what the wheel does when it <em>moves</em>.</li>
+    <li>Compliance: what the wheel does when it is <em>pushed</em>.</li>
+    <li>Both are measured on the same machine, the <span class="term">K&amp;C rig</span>, which moves the wheels and applies forces at the contact patches.</li>
+  </ul>
+  <aside class="note">K&amp;C stands for kinematics and compliance. A K&amp;C measurement of a competitor's car is one of the first things a chassis team orders.</aside>
+</section>
+
+<section class="screen">
+  <h2>The central conflict</h2>
+  <div class="cols">
+    <div class="card c2"><h3>Along the car: soft</h3>
+      <p>When the tyre hits a sharp edge, the wheel must be able to move backwards a few millimetres: <span class="term">wheel recession</span>. This takes the sting out of the impact.</p>
+      <p>Serves <span class="term">ride comfort</span>.</p></div>
+    <div class="card c1"><h3>Across the car: stiff</h3>
+      <p>Under cornering force the wheel must hold its position and its steer angle, or the car feels vague and slow to respond.</p>
+      <p>Serves <span class="term">handling</span> and <span class="term">steering</span>.</p></div>
+  </div>
+  <p>The same bushings do both jobs. The designer's trick is to arrange the links so that the two forces travel through different bushings.</p>
+  <p>On a strut front axle with an L-shaped <span class="term">lower arm</span>: a stiff front bushing takes the side force, and a large soft rear bushing lets the wheel move back.</p>
+  <aside class="note">Orders of magnitude at the wheel centre: a few millimetres of recession per kilonewton along the car, a few tenths of a millimetre per kilonewton across it. A factor of ten between the two.</aside>
+</section>
+
+<section class="screen">
+  <h2>Compliance steer</h2>
+  <p>If the bushings give way unevenly, the wheel steers under force: <span class="term">compliance steer</span>. A tenth of a degree is enough to change the car's character.</p>
+  <table>
+    <tr><th>Axle</th><th>Under cornering force, the outside wheel…</th><th>Result</th></tr>
+    <tr><td>Front</td><td>steers slightly out of the corner</td><td>Understeer: the front axle behaves as if its tyres were softer</td></tr>
+    <tr><td>Rear</td><td>steers slightly into the corner (<span class="term">toe-in</span>)</td><td>Understeer: the rear axle behaves as if its tyres were stiffer</td></tr>
+  </table>
+  <p>Both are deliberate. A large part of a saloon's understeer comes from compliance, not from its tyres or its weight split.</p>
+  <details class="eq"><summary>Effective cornering stiffness of an axle</summary>
+    <p class="formula">\[ \frac{1}{C_\text{eff}} = \frac{1}{C_\alpha} + \varepsilon \]</p>
+    <p>\(\varepsilon\) is the compliance steer in degrees per newton of side force, counted positive when it steers the wheel out of the corner. Front axle of our saloon: \(C_\alpha \approx 2.1\) kN/° and \(\varepsilon \approx 0.2\) °/kN, so \(C_\text{eff} \approx 1.5\) kN/°. The bushings have removed 30 % of the front axle's stiffness.</p>
+  </details>
+</section>
+
+<section class="screen">
+  <h2>The twist beam's problem</h2>
+  <p>On a <span class="term">twist beam</span>, both wheels are carried by one welded assembly held to the body by two bushings, well ahead of the wheels.</p>
+  <p>Side force acts at the contact patches, behind those bushings. It pushes one bushing in and the other out, and the whole axle rotates in top view: the outside wheel goes <span class="term">toe-out</span>. That is oversteer, the wrong direction.</p>
+  <p>The usual cures:</p>
+  <ul>
+    <li>Angle the bushing axes so that side force also pushes the axle sideways in a way that cancels the rotation.</li>
+    <li>Make the bushings stiff across the car and soft along it, with voids or metal inserts.</li>
+    <li>Add toe-in to the static alignment as a margin.</li>
+  </ul>
+  <aside class="note">These two bushings are among the most heavily tuned parts on the car: they carry ride comfort, noise, and rear axle steer all at once. Expect many iterations.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: steering response</h2>
+  <div data-sim="bicycle"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li><b>Saloon, as tuned</b>: after the step, yaw rate settles in a few tenths of a second.</li>
+      <li><b>No compliance steer</b>: more response for the same steering, and the understeer gradient collapses.</li>
+      <li><b>Twist beam left uncorrected</b>: the car turns more for the same steering, but the time to 90 % is longer. The rear axle is late. Raise the speed and it gets worse.</li>
+      <li>Push the rear compliance to its most negative value and raise the speed until the readout says "unstable".</li>
+    </ol>
+  </details>
+  <aside class="note">Linear model, valid up to roughly 0.4 g. Each axle is one equivalent tyre; roll and load transfer are not included. The right-hand chart is the classic signature: an understeering car has a speed at which it responds most, an oversteering car a speed at which it becomes unstable.</aside>
+</section>
+
+<section class="screen">
+  <h2>Under braking and under power</h2>
+  <ul>
+    <li><b>Braking</b>: the force pulls the wheel backwards. The rear wheels should go to toe-in, never toe-out, or the car becomes nervous when <span class="term">braking in a turn</span>.</li>
+    <li><b>Driving force on a front-wheel-drive car</b>: unequal driveshafts and compliance make the two sides react differently. The steering pulls: <span class="term">torque steer</span>.</li>
+    <li><b>Camber compliance</b>: the wheel also leans under side force, the wrong way. Stiff hubs and uprights limit it.</li>
+  </ul>
+  <p>The <span class="term">subframe</span> that carries the front suspension is itself mounted on bushings on many cars: one more layer of filtering, and one more layer of compliance.</p>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>Softer bushings</th><th>Stiffer bushings</th></tr>
+    <tr><td>Impact harshness</td><td>Better</td><td>Worse</td></tr>
+    <tr><td>Road noise</td><td>Better</td><td>Worse</td></tr>
+    <tr><td>Steering precision</td><td>Vaguer, delayed</td><td>Sharper</td></tr>
+    <tr><td>Stability under braking</td><td>Needs careful geometry</td><td>Easier</td></tr>
+    <tr><td>Durability of the rubber</td><td>More movement, more wear</td><td>Less</td></tr>
+  </table>
+  <p>For our saloon: about 0.2 °/kN of understeer at the front, and a slightly toe-in rear. These values, with the tyres, set the understeer gradient near 2 °/g before springs and bars are touched.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Why not simply fit very stiff bushings everywhere?</summary>
+    <p>Impacts and tyre vibration would pass straight into the body. The wheel needs to move back on sharp edges, and the cabin needs isolation from road noise.</p></details>
+  <details class="quiz"><summary>The rear outside wheel goes toe-out under side force. What does the driver feel?</summary>
+    <p>The rear axle responds late and too much: the car feels loose in quick manoeuvres, and worse as speed rises.</p></details>
+  <details class="quiz"><summary>Front compliance steer makes the car understeer. Is that a defect?</summary>
+    <p>No, it is a tool. It gives stable, progressive behaviour. Too much of it makes the steering vague and the car slow to turn in.</p></details>
+  <details class="quiz"><summary>Which machine separates what comes from geometry and what comes from rubber?</summary>
+    <p>The K&amp;C rig: it measures steer and camber against wheel travel, then against applied forces.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/bicycle.js"></script>
+</body>
+</html>

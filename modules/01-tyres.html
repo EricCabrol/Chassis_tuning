@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Tyres — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="1">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 1</p>
+  <h1>Tyres</h1>
+  <p class="lead">Every force that turns, stops or accelerates the car passes through four patches of rubber. Understand the tyre first, and the rest of the chassis becomes a way of using it well.</p>
+  <ul>
+    <li>How a tyre makes side force</li>
+    <li>Load sensitivity: the fact behind every balance adjustment</li>
+    <li>Simulator: one tyre, then a pair on an axle</li>
+    <li>Pressure, camber, and time</li>
+    <li>What the tyre tells the steering</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Four contact patches</h2>
+  <p>Each <span class="term">contact patch</span> is about the size of a hand. Through it the tyre carries a <span class="term">vertical load</span> and produces forces along and across the road.</p>
+  <div class="cols">
+    <div class="card c1"><h3>A force generator</h3><p><span class="term">Grip</span> in corners, under braking and under power.</p></div>
+    <div class="card c2"><h3>A spring</h3><p>Vertical stiffness around 200 to 250 N/mm: ten times the suspension's <span class="term">wheel rate</span>.</p></div>
+    <div class="card c3"><h3>A sensor</h3><p>Its <span class="term">aligning torque</span> is most of what the driver feels at the steering wheel.</p></div>
+  </div>
+  <aside class="note">The tyre is developed with the tyre maker, in loops, in parallel with the whole chassis. It must also meet targets that fight against grip: rolling resistance, noise, wear, wet braking.</aside>
+</section>
+
+<section class="screen">
+  <h2>Slip angle makes side force</h2>
+  <p>A tyre rolling straight ahead produces no side force. Turn it slightly across its direction of travel and the rubber in the contact patch is stretched sideways: that stretch is the <span class="term">lateral force</span>.</p>
+  <ul>
+    <li><b>Small <span class="term" data-key="slip angle">slip angles</span></b>: force grows in proportion. The slope is the <span class="term">cornering stiffness</span>.</li>
+    <li><b>Larger angles</b>: the rear of the patch starts to slide and the curve bends.</li>
+    <li><b>The peak</b>: the whole patch slides. More angle gives no more force.</li>
+  </ul>
+  <details class="eq"><summary>The linear range, and the limit</summary>
+    <p class="formula">\[ F_y \approx C_\alpha \, \alpha \qquad\qquad F_{y,\max} = \mu \, F_z \]</p>
+    <p>\(C_\alpha\) is the cornering stiffness, around 1 000 N per degree for our saloon's tyre. \(\mu\) is the peak friction, close to 1 on dry asphalt.</p>
+  </details>
+  <aside class="note">Everyday driving stays below 0.3 g, deep in the linear range. Cornering stiffness therefore shapes what customers feel far more often than peak grip does.</aside>
+</section>
+
+<section class="screen">
+  <h2>Load sensitivity</h2>
+  <p>Press a tyre harder onto the road and it grips more, but not in proportion. Doubling the load gives less than double the force. This is <span class="term">load sensitivity</span>.</p>
+  <p class="big">Two tyres carrying 3 000 N and 5 000 N grip less than two tyres carrying 4 000 N each.</p>
+  <p>In a corner, <span class="term">load transfer</span> does exactly that to each axle. The axle that takes more of the transfer loses more grip. Every balance adjustment in this course works through that one mechanism.</p>
+  <details class="eq"><summary>Balance in one number: the understeer gradient</summary>
+    <p class="formula">\[ K = \frac{\alpha_f - \alpha_r}{a_y} \]</p>
+    <p>If the front axle needs more slip angle than the rear to hold the same lateral acceleration, \(K\) is positive and the car understeers. Saloons sit around 1.5 to 2.5 degrees per g measured at the wheels.</p>
+  </details>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: one tyre, then a pair</h2>
+  <div data-sim="tyre-curve"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li>Raise the load from 3 600 to 7 000 N. The right-hand curve bends away from the dashed line.</li>
+      <li>Choose <b>Axle pair, cornering at 0.5 g</b>. The outside tyre gains less than the inside tyre loses.</li>
+      <li>Increase the load moved and read "Lost to load transfer": that percentage is the axle's lost grip.</li>
+      <li>Add negative camber: the curve of the pair moves up a little.</li>
+    </ol>
+  </details>
+  <aside class="note">This is a teaching model with invented coefficients, not a measured tyre. The shapes are right; the numbers are orders of magnitude. Real tyres are characterised on a flat-track machine.</aside>
+</section>
+
+<section class="screen">
+  <h2>Pressure and camber</h2>
+  <div class="cols">
+    <div class="card"><h3><span class="term">Inflation pressure</span></h3>
+      <ul>
+        <li>Higher: stiffer vertically, sharper response, harsher ride</li>
+        <li>Lower: softer, more comfortable, vaguer steering</li>
+        <li>Also moves <span class="term">rolling resistance</span> and wear</li>
+        <li>Front and rear pressures are a cheap balance tool</li>
+      </ul></div>
+    <div class="card"><h3><span class="term">Camber</span></h3>
+      <ul>
+        <li>A tyre leaning into the corner gains some force</li>
+        <li>Body roll leans the outside tyre the wrong way</li>
+        <li>The suspension's job is to give some of it back: module 2</li>
+        <li>Too much static camber wears the inner shoulder</li>
+      </ul></div>
+  </div>
+  <aside class="note">The recommended pressures on the door-pillar label are a tuning result: the chassis team signs them off, including the laden values.</aside>
+</section>
+
+<section class="screen">
+  <h2>A tyre needs time</h2>
+  <p>Side force does not appear the instant the wheel is steered. The tyre must roll some distance for its carcass to deflect: the <span class="term">relaxation length</span>, typically 0.3 to 0.6 m.</p>
+  <ul>
+    <li>At 100 km/h that is about two hundredths of a second. Small, but the driver feels it as precision.</li>
+    <li>A short, stiff <span class="term">sidewall</span> shortens it: this is why low-profile tyres feel sharp.</li>
+    <li>The same stiff sidewall filters less: comfort is the price.</li>
+  </ul>
+  <table>
+    <tr><th></th><th>205/55 R16</th><th>225/45 R17</th></tr>
+    <tr><td>Sidewall height</td><td class="num">113 mm</td><td class="num">101 mm</td></tr>
+    <tr><td>Response</td><td>Progressive</td><td>Sharper</td></tr>
+    <tr><td>Ride over sharp edges</td><td>Better</td><td>Harsher</td></tr>
+    <tr><td>Room for the brake disc</td><td>16-inch wheel</td><td>17-inch wheel</td></tr>
+  </table>
+</section>
+
+<section class="screen">
+  <h2>What the tyre tells the driver</h2>
+  <p>The side force acts slightly behind the centre of the contact patch. That distance is the <span class="term">pneumatic trail</span>, and force times trail is the <span class="term">aligning torque</span> that tries to straighten the wheel.</p>
+  <ul>
+    <li>At small slip angles the trail is 20 to 40 mm: steering effort builds with cornering force.</li>
+    <li>Near the limit the trail shrinks towards zero: the steering goes light <em>before</em> the grip runs out. A free warning.</li>
+  </ul>
+  <p>The tyre also has one grip budget for everything. Braking or accelerating spends part of it, leaving less for cornering: the <span class="term">friction circle</span>. Module 9 comes back to it.</p>
+  <details class="eq"><summary>The friction circle</summary>
+    <p class="formula">\[ \sqrt{F_x^2 + F_y^2} \le \mu \, F_z \]</p>
+  </details>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Why does a tyre's cornering stiffness matter more to most customers than its peak grip?</summary>
+    <p>Normal driving stays in the linear range, where response and precision depend on cornering stiffness. Peak grip is only reached in emergencies.</p></details>
+  <details class="quiz"><summary>In a corner, the front axle takes 60 % of the load transfer instead of 50 %. What happens to the balance?</summary>
+    <p>The front pair loses more grip through load sensitivity, so the car understeers more.</p></details>
+  <details class="quiz"><summary>The steering goes light in a fast, wet corner. What is the tyre saying?</summary>
+    <p>The pneumatic trail is collapsing: the front tyres are close to their limit.</p></details>
+  <details class="quiz"><summary>Marketing wants 18-inch wheels with 40-series tyres on the saloon. Name two consequences for the chassis team.</summary>
+    <p>Sharper response but harsher ride, so bushings and dampers must be re-tuned; and more unsprung mass, which makes the wheel harder to control.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/tyre.js"></script>
+<script src="../assets/sim/tyre-curve.js"></script>
+</body>
+</html>

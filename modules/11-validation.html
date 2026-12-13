@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Validation &amp; synthesis — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="11">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 11</p>
+  <h1>Validation &amp; synthesis</h1>
+  <p class="lead">Ten modules, one component at a time. A car is tuned as a whole, in loops, and checked against the targets of module 0. This module closes the loop.</p>
+  <ul>
+    <li>The standard handling manoeuvres</li>
+    <li>Simulator: what a step-steer test measures</li>
+    <li>Measuring ride</li>
+    <li>Subjective rating</li>
+    <li>The complete matrix: who acts on what</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Handling: the standard manoeuvres</h2>
+  <table>
+    <tr><th>Manoeuvre</th><th>What the driver does</th><th>What it reveals</th></tr>
+    <tr><td><span class="term">Steady-state cornering</span></td><td>Constant radius, speed rising slowly</td><td><span class="term">Understeer gradient</span>, <span class="term">roll gradient</span>, grip limit</td></tr>
+    <tr><td><span class="term">Step steer</span></td><td>A quick, held steering input</td><td>Response time, overshoot, how the car settles</td></tr>
+    <tr><td><span class="term">Sine sweep</span></td><td>Steering left and right, faster and faster</td><td>Response at each frequency: gain and delay</td></tr>
+    <tr><td>On-centre weave</td><td>Small, slow steering at 100 km/h</td><td><span class="term">On-centre feel</span>: torque build-up, friction</td></tr>
+    <tr><td><span class="term">Double lane change</span></td><td>Avoid an obstacle and come back</td><td>Stability near the limit, laden and empty</td></tr>
+    <tr><td><span class="term">Braking in a turn</span></td><td>Brake at a set deceleration mid-corner</td><td>How much the car tightens its line</td></tr>
+    <tr><td><span class="term">Lift-off</span> in a turn</td><td>Release the accelerator mid-corner</td><td>The same, without brakes</td></tr>
+  </table>
+  <aside class="note">Each of these has an ISO standard defining speeds, inputs and how the results are computed (ISO 4138, 7401, 3888, 7975, 9816, 13674). The value of the standards is that numbers from different cars and different teams can be compared.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: what a step-steer test measures</h2>
+  <div data-sim="bicycle"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li>Read the three numbers a test report would give: yaw rate gain, time to 90 %, overshoot.</li>
+      <li>Compare the <b>Saloon</b> and the <b>Sports car</b> at 100 km/h, then at 160 km/h.</li>
+      <li>On the right-hand chart, the saloon's gain peaks and falls: it becomes calmer at speed. The sports car's keeps rising for longer.</li>
+    </ol>
+  </details>
+  <aside class="note">Same simulator as module 3. A real test adds roll, tyre delay and steering compliance, which lengthen the response time; the ranking between cars is usually the same.</aside>
+</section>
+
+<section class="screen">
+  <h2>Measuring ride</h2>
+  <div class="cols">
+    <div class="card"><h3>On the road and track</h3>
+      <ul>
+        <li>Motorway undulations: <span class="term">primary ride</span></li>
+        <li>Broken town surfaces, cobbles: <span class="term">secondary ride</span></li>
+        <li>Isolated edges and potholes: impact <span class="term">harshness</span></li>
+        <li>The same loop, empty and <span class="term">laden</span></li>
+      </ul></div>
+    <div class="card"><h3>In the laboratory</h3>
+      <ul>
+        <li><span class="term">Four-post rig</span>: one hydraulic actuator under each wheel replays a road, or sweeps through the frequencies</li>
+        <li>Accelerometers on the seat rail, the floor, the steering wheel</li>
+        <li>Results weighted by human sensitivity, strongest between 4 and 8 Hz</li>
+      </ul></div>
+  </div>
+  <p>The rig is repeatable and independent of weather: ideal for comparing two damper settings. The road is where the final decision is taken.</p>
+</section>
+
+<section class="screen">
+  <h2>Subjective rating</h2>
+  <p>Trained evaluators drive the car on a fixed route and give a <span class="term">subjective rating</span> to each item on a list, usually from 1 to 10.</p>
+  <table>
+    <tr><th>Rating</th><th>Meaning</th></tr>
+    <tr><td class="num">1 – 4</td><td>Unacceptable: every customer complains</td></tr>
+    <tr><td class="num">5</td><td>Borderline: critical customers complain</td></tr>
+    <tr><td class="num">6 – 7</td><td>Acceptable to good: the usual target range</td></tr>
+    <tr><td class="num">8</td><td>Very good: only trained drivers find faults</td></tr>
+    <tr><td class="num">9 – 10</td><td>Excellent: a reference in the segment</td></tr>
+  </table>
+  <ul>
+    <li>Always back to back: the candidate and a reference car, same day, same road, same tyres.</li>
+    <li>Half a point is a real difference. A whole point is a different car.</li>
+    <li>The words matter as much as the numbers: "floaty", "busy", "nervous", "connected".</li>
+  </ul>
+  <aside class="note">A target of 10 everywhere is not a target. Each brand decides where it wants to be excellent and where "good" is enough: that choice is the car's character.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>The complete matrix</h2>
+  <div data-sim="matrix"></div>
+  <p class="small">Indicative ratings for a saloon. Click a row for the reason. Worth debating: where would you change a rating, and why?</p>
+</section>
+
+<section class="screen">
+  <h2>Why the loop never quite closes</h2>
+  <p>The order of this course runs from early decisions to late ones. In practice every step sends you back.</p>
+  <ul>
+    <li>A new tyre arrives late: cornering stiffness changes, so balance, steering effort and damper tuning are all reopened.</li>
+    <li>The dampers reveal that the bump stops engage too abruptly: back to module 6.</li>
+    <li>The laden <span class="term">lane change</span> fails: rear bump stops, rear toe, or bar split.</li>
+    <li>Road noise targets force softer bushings: compliance steer changes, and the alignment with it.</li>
+    <li>Cost reduction removes a part: find the performance somewhere else.</li>
+  </ul>
+  <p class="big">Which component tunes what, and what do you pay for it? You can now answer for each of them.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>The laden double lane change shows oversteer; the empty one is fine. List three components to examine, in the order you would try them.</summary>
+    <p>One reasonable order: rear bump stops (cheap, quick), then the front-to-rear split of roll stiffness, then rear toe. Tyre pressures when laden are worth checking before any of them.</p></details>
+  <details class="quiz"><summary>Why are subjective ratings always given against a reference car?</summary>
+    <p>Absolute impressions drift with the road, the weather and the driver's day. A direct comparison is far more repeatable.</p></details>
+  <details class="quiz"><summary>The steady-state circle test gives the understeer gradient. Name three components that contribute to it.</summary>
+    <p>Tyres and weight split, compliance steer front and rear, roll stiffness split through load transfer. Also roll steer, camber and alignment.</p></details>
+  <details class="quiz"><summary>Which is the single most useful question to ask about any proposed change?</summary>
+    <p>What does it cost, and to which attribute?</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/bicycle.js"></script>
+<script src="../assets/sim/component-map.js"></script>
+</body>
+</html>

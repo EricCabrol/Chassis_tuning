@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2 · The sports car — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="12">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Part 2</p>
+  <h1>The sports car</h1>
+  <p class="lead">The same eleven steps, on a different car with different priorities. Nothing in the method changes. What changes is where each compromise is settled.</p>
+  <ul>
+    <li>A new reference car</li>
+    <li>What the architecture changes, before any tuning</li>
+    <li>What the tuning changes, component by component</li>
+    <li>Saloon against sports car, side by side</li>
+    <li>Widening the compromise with controlled systems</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>The two cars</h2>
+  <table>
+    <tr><th></th><th><span class="term">Saloon</span></th><th>Sports car</th></tr>
+    <tr><td>Driven wheels</td><td><span class="term">Front-wheel drive</span></td><td><span class="term">Rear-wheel drive</span>, <span class="term">limited-slip differential</span></td></tr>
+    <tr><td>Mass</td><td class="num">1 350 kg</td><td class="num">1 550 kg</td></tr>
+    <tr><td><span class="term">Weight distribution</span>, front / rear</td><td class="num">55 / 45</td><td class="num">50 / 50</td></tr>
+    <tr><td><span class="term">Centre of gravity</span> height</td><td class="num">0.55 m</td><td class="num">0.48 m</td></tr>
+    <tr><td>Front suspension</td><td><span class="term">MacPherson strut</span></td><td><span class="term">Double wishbone</span></td></tr>
+    <tr><td>Rear suspension</td><td><span class="term">Twist beam</span></td><td><span class="term">Multilink</span></td></tr>
+    <tr><td>Tyres</td><td class="num">205/55 R16 all round</td><td class="num">245/35 R19 front, 275/35 R19 rear</td></tr>
+  </table>
+  <p>Two things differ at once, and they must not be confused: the <b>architecture</b>, decided by the designers, and the <b>tuning</b>, decided by the chassis team.</p>
+  <aside class="note">Ask the room before going on: if the sports car is more agile, is that because of its double wishbones or because of its springs? The next screens separate the two.</aside>
+</section>
+
+<section class="screen">
+  <h2>Architecture: rear-wheel drive</h2>
+  <div class="cols">
+    <div class="card c1"><h3>Each axle has one job</h3><p>The front wheels steer; the rear wheels drive. The steering is free of drive torque: no <span class="term">torque steer</span>, cleaner feedback.</p></div>
+    <div class="card c2"><h3>The accelerator steers the car</h3><p>Drive force uses up rear grip (the <span class="term">friction circle</span>). More power in a corner moves the balance towards oversteer: <span class="term">power oversteer</span>.</p></div>
+    <div class="card c3"><h3>Traction helps itself</h3><p>Acceleration moves load onto the driven axle. On the saloon it moves load away from it.</p></div>
+  </div>
+  <p>The <span class="term">limited-slip differential</span> becomes a chassis tuning component in its own right: how strongly it links the two rear wheels changes <span class="term">traction</span>, stability on <span class="term">lift-off</span>, and the car's willingness to turn in.</p>
+  <aside class="note">On the front-wheel-drive saloon, more power in a corner gives more understeer: the car protects its driver. On the sports car the driver has a second control over the car's attitude, and the tuning must make it progressive.</aside>
+</section>
+
+<section class="screen">
+  <h2>Architecture: mass and suspension</h2>
+  <ul>
+    <li><b>Even weight split</b>: both axles work equally hard. The natural balance is closer to neutral before any tuning.</li>
+    <li><b>Low centre of gravity, wide track</b>: less load transfer for the same cornering force, so the tyres work more evenly and grip more.</li>
+    <li><b><span class="term">Yaw inertia</span></b>: masses kept between the axles let the car change direction quickly.</li>
+    <li><b><span class="term">Double wishbone</span> front</b>: camber gain chosen freely, roll centre that moves little, low friction, and a steering axis placed without compromise.</li>
+    <li><b><span class="term">Multilink</span> rear</b>: toe and camber under load tuned separately. The couplings imposed by the twist beam are gone.</li>
+    <li><b><span class="term">Staggered tyres</span></b>: wider rears add rear grip. A balance tool the saloon does not have.</li>
+  </ul>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: strut against double wishbone</h2>
+  <div data-sim="kinematics"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li>Compare <b>MacPherson strut</b> and <b>Double wishbone</b>: camber recovered in roll, and how far the roll centre moves over the travel.</li>
+      <li>On the double wishbone, move the upper arm's inner pivot outwards to shorten the arm: camber gain rises.</li>
+      <li>Lower it instead: the roll centre moves. The two effects can be set almost independently, which a strut does not allow.</li>
+    </ol>
+  </details>
+  <aside class="note">Same simulator as module 2. The point for Part 2 is freedom: with a strut the designer accepts what the packaging gives; with wishbones the designer chooses.</aside>
+</section>
+
+<section class="screen">
+  <h2>Tuning: tyres to springs</h2>
+  <table>
+    <tr><th>Module</th><th>On the sports car</th><th>What is given up</th></tr>
+    <tr><td>0 · Targets</td><td>Agility, precision, body control, driver involvement first</td><td>Ride comfort and noise move down the list</td></tr>
+    <tr><td>1 · Tyres</td><td>Wide, low-profile, soft compound: about 50 % more cornering stiffness</td><td>Ride, noise, wear, tramlining</td></tr>
+    <tr><td>2 · Kinematics</td><td>More camber gain, low roll centres, short travel</td><td>Cost, space</td></tr>
+    <tr><td>3 · Compliance</td><td>Stiff bushings, some ball joints: a third of the saloon's compliance steer</td><td>Impact harshness, road noise</td></tr>
+    <tr><td>4 · Springs</td><td>Ride frequency 1.6 to 2 Hz against 1.2; front sometimes stiffer than rear</td><td>Comfort on undulations, flat ride</td></tr>
+  </table>
+  <aside class="note">The stiffer front is worth a pause. It gives up flat ride to gain turn-in response and to keep the rear axle supple for traction: a handling decision overruling a comfort rule.</aside>
+</section>
+
+<section class="screen">
+  <h2>Tuning: bars to alignment</h2>
+  <table>
+    <tr><th>Module</th><th>On the sports car</th><th>What is given up</th></tr>
+    <tr><td>5 · Anti-roll bars</td><td>Roll gradient near 2.5 °/g; rear kept soft enough for traction</td><td>Ride on uneven roads</td></tr>
+    <tr><td>6 · Bump stops</td><td>Short travel: stops in use in every fast corner, tuned as part of the roll stiffness</td><td>Progressivity at the limit is harder to achieve</td></tr>
+    <tr><td>7 · Dampers</td><td>Damping ratio 0.4 to 0.5, strong low-speed control; monotube</td><td>Harshness on broken roads</td></tr>
+    <tr><td>8 · Steering</td><td>Ratio near 12.5, less assistance, more feedback</td><td>Effort when parking, calm on motorways</td></tr>
+    <tr><td>9 · Braking</td><td>Large discs for endurance; more rear braking possible; short firm pedal</td><td>Cost, unsprung mass, noise</td></tr>
+    <tr><td>10 · Alignment</td><td>Camber −1.5° to −2°, a little front toe-out</td><td>Tyre life, straight-line calm</td></tr>
+  </table>
+</section>
+
+<section class="screen wide">
+  <h2>Side by side</h2>
+  <div data-sim="compare"></div>
+  <p class="small">Indicative ratings on a 1 to 10 scale, for discussion. Click a line for the reason.</p>
+  <aside class="note">The lines where the saloon wins are the price of the lines where the sports car wins. Ask the room to pair them up: road noise with steering precision, rough-road ride with body control.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: the same bump, two cars</h2>
+  <div data-sim="quarter-car"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li>Choose <b>Sports car · front</b>. Body movement is over sooner, and the peak acceleration is about half as high again.</li>
+      <li>On the lower chart, compare the two curves between 2 and 10 Hz: this is what the passengers pay.</li>
+      <li>Try to make the sports car as comfortable as the saloon with the damper alone. It cannot be done: the spring sets the frame.</li>
+    </ol>
+  </details>
+</section>
+
+<section class="screen">
+  <h2>Widening the compromise</h2>
+  <p>A passive chassis has one setting. Controlled systems let the car change it while driving.</p>
+  <ul>
+    <li><b><span class="term">Adaptive dampers</span></b>: soft on the motorway, firm in corners and under braking, adjusted many times a second.</li>
+    <li><b><span class="term" data-key="driving mode">Driving modes</span></b>: the driver chooses the trade-off for dampers, steering effort, differential and stability control.</li>
+    <li><b><span class="term" data-key="active anti-roll bar">Active anti-roll bars</span></b>: stiff in corners, disconnected in a straight line.</li>
+    <li><b><span class="term">Rear-wheel steering</span></b>: agility at low speed and stability at high speed from the same car.</li>
+    <li><b>Controlled differential and <span class="term">torque vectoring</span></b>: the balance adjusted corner by corner.</li>
+    <li><b><span class="term">Downforce</span></b>: more tyre load without more mass, growing with speed.</li>
+  </ul>
+  <p>Each system adds a calibration task, and each still sits on the passive chassis of modules 1 to 10. A poor base is not hidden for long.</p>
+  <aside class="note">These systems are now common on saloons too. They are out of scope here, but students should leave knowing that they move the frontier of the compromise rather than abolish it.</aside>
+</section>
+
+<section class="screen">
+  <h2>What to take away</h2>
+  <p class="big">The sports car is not a better-tuned saloon. It is the same compromise, settled somewhere else.</p>
+  <ul>
+    <li>The method does not change: targets, then tyres, geometry, compliance, springs, bars, stops, dampers, steering, brakes, alignment, and back around.</li>
+    <li>Architecture sets what is possible. Tuning chooses a point inside it.</li>
+    <li>Every gain is paid for. A good chassis engineer knows the price before making the change.</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>The sports car is more agile than the saloon. Give one reason from its architecture and one from its tuning.</summary>
+    <p>Architecture: even weight split, low yaw inertia, rear-wheel drive. Tuning: less compliance steer, more roll stiffness, firmer low-speed damping, quicker steering ratio.</p></details>
+  <details class="quiz"><summary>Why can the sports car carry more of its roll stiffness at the front than flat ride would suggest?</summary>
+    <p>A softer rear keeps both rear tyres loaded, which a rear-wheel-drive car needs for traction out of corners. Ride comfort has a lower priority.</p></details>
+  <details class="quiz"><summary>On which car does pressing the accelerator mid-corner increase understeer, and why?</summary>
+    <p>The front-wheel-drive saloon: the front tyres spend grip on driving and have less left for cornering. On the rear-wheel-drive car the rear tyres do, and the balance moves towards oversteer.</p></details>
+  <details class="quiz"><summary>Adaptive dampers are fitted to the saloon. Does it become a sports car?</summary>
+    <p>No. Its springs, bushings, tyres, geometry and weight split are unchanged. It gains a wider range between comfort and control, inside the same architecture.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/kinematics.js"></script>
+<script src="../assets/sim/quarter-car.js"></script>
+<script src="../assets/sim/component-map.js"></script>
+</body>
+</html>

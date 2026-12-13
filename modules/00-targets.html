@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0 · Targets &amp; vocabulary — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="0">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 0</p>
+  <h1>Targets &amp; vocabulary</h1>
+  <p class="lead">Before touching a spring or a damper, decide what the car should do, and learn the words to describe it.</p>
+  <ul>
+    <li>The four attributes we tune for</li>
+    <li>Measuring versus feeling</li>
+    <li>What the tuning engineer inherits and cannot change</li>
+    <li>How a car body moves, and at which frequencies</li>
+    <li>The roadmap for the rest of the course</li>
+  </ul>
+  <aside class="note">Hover any dotted word to show its French translation. Keys: arrows to move, N for these notes, M to hide the menu, D for dark mode.</aside>
+</section>
+
+<section class="screen">
+  <h2>What is chassis tuning?</h2>
+  <p><span class="term">Chassis tuning</span> is choosing the characteristics of the <span class="term">tyres</span>, suspension, <span class="term">steering</span> and brakes so that the car behaves the way the project wants.</p>
+  <p>Nothing is free. Every setting that improves one thing costs something else, so the job is a chain of <span class="term">trade-offs</span>, not an optimisation with a single answer.</p>
+  <p class="big">Which component tunes what, and what do you pay for it?</p>
+  <p>That question comes back in every module.</p>
+  <aside class="note">Tuning is not design. The tuning engineer works inside an architecture frozen years earlier: engine position, suspension type, wheel size. Part of the skill is knowing what can no longer be changed.</aside>
+</section>
+
+<section class="screen">
+  <h2>Four attributes</h2>
+  <div class="cols">
+    <div class="card c1"><h3><span class="term">Handling</span></h3>
+      <ul><li>Balance: <span class="term">understeer</span> or <span class="term">oversteer</span></li><li><span class="term">Roll</span> in corners</li><li>Agility and stability</li><li>Reaction to <span class="term">lift-off</span> mid-corner</li></ul></div>
+    <div class="card c2"><h3><span class="term">Ride comfort</span></h3>
+      <ul><li><span class="term">Body control</span> on undulations</li><li>Filtering of small, fast inputs</li><li>Impact <span class="term">harshness</span></li><li>Behaviour when <span class="term">laden</span></li></ul></div>
+    <div class="card c3"><h3><span class="term">Steering</span></h3>
+      <ul><li><span class="term">On-centre feel</span></li><li>Precision and linearity</li><li>Effort build-up in a corner</li><li>Feedback and self-centring</li></ul></div>
+    <div class="card c4"><h3><span class="term">Braking</span></h3>
+      <ul><li>Stopping distance</li><li>Stability, straight and in a corner</li><li><span class="term">Pedal feel</span></li><li><span class="term">Dive</span></li></ul></div>
+  </div>
+  <aside class="note">Ask the room which of these a customer notices in the first 500 metres of a test drive. Usually steering effort and low-speed ride: neither needs a race track.</aside>
+</section>
+
+<section class="screen">
+  <h2>Measuring versus feeling</h2>
+  <div class="cols">
+    <div class="card"><h3>Objective</h3>
+      <ul>
+        <li>Instrumented car, standard manoeuvres</li>
+        <li><span class="term">Roll gradient</span>, in degrees per g</li>
+        <li><span class="term">Understeer gradient</span></li>
+        <li><span class="term">Yaw rate</span> delay after a <span class="term">step steer</span></li>
+        <li>Acceleration at the seat rail</li>
+      </ul></div>
+    <div class="card"><h3>Subjective</h3>
+      <ul>
+        <li>Trained evaluators, proving ground and open road</li>
+        <li><span class="term" data-key="subjective rating">Ratings</span> on a 1 to 10 scale</li>
+        <li>Words: "nervous", "floaty", "connected", "busy"</li>
+        <li>Back-to-back comparison with rivals</li>
+      </ul></div>
+  </div>
+  <p>Numbers narrow the search and make progress repeatable. The final sign-off is still a person driving the car.</p>
+  <aside class="note">Linking a subjective rating to a measurable quantity is an active research topic. Be wary of anyone who claims a single number captures "steering feel".</aside>
+</section>
+
+<section class="screen">
+  <h2>What you inherit</h2>
+  <div class="cols">
+    <table>
+      <tr><th colspan="2">Reference <span class="term">saloon</span>: European C-segment, <span class="term">front-wheel drive</span></th></tr>
+      <tr><td><span class="term">Kerb weight</span></td><td class="num">1 350 kg</td></tr>
+      <tr><td>Front / rear split</td><td class="num">55 / 45</td></tr>
+      <tr><td><span class="term">Wheelbase</span></td><td class="num">2.65 m</td></tr>
+      <tr><td><span class="term">Track</span></td><td class="num">1.55 m</td></tr>
+      <tr><td><span class="term">Centre of gravity</span> height</td><td class="num">0.55 m</td></tr>
+      <tr><td><span class="term">Unsprung mass</span>, per corner</td><td class="num">40 kg front, 35 kg rear</td></tr>
+      <tr><td>Front suspension</td><td><span class="term">MacPherson strut</span></td></tr>
+      <tr><td>Rear suspension</td><td><span class="term">Twist beam</span></td></tr>
+      <tr><td>Tyres</td><td class="num">205/55 R16</td></tr>
+    </table>
+    <div>
+      <ul>
+        <li>Mass and its split set the load on each tyre.</li>
+        <li>Centre of gravity height and track set roll and <span class="term">load transfer</span>.</li>
+        <li>Wheelbase sets <span class="term">pitch</span> behaviour and straight-line stability.</li>
+        <li>Unsprung mass sets how hard the wheel is to control.</li>
+      </ul>
+      <details class="eq"><summary>Load transfer in a corner</summary>
+        <p class="formula">\[ \Delta F_z = \frac{m \, a_y \, h}{t} \]</p>
+        <p>With mass \(m\), lateral acceleration \(a_y\), centre of gravity height \(h\) and track \(t\).</p>
+        <p>At 0.5 g: \( \dfrac{1350 \times 4.9 \times 0.55}{1.55} \approx 2350\ \text{N} \) move from the inside wheels to the outside wheels. That is about 18 % of the car's weight, and no spring or bar can change the total. Tuning only decides how it is shared between front and rear.</p>
+      </details>
+    </div>
+  </div>
+  <p class="small">All figures in this course are teaching orders of magnitude, not data from a specific car.</p>
+</section>
+
+<section class="screen">
+  <h2>How the body moves</h2>
+  <figure>
+    <svg class="dg" viewBox="0 0 760 250" role="img" aria-label="Three views of a car showing pitch and heave, roll, and yaw">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="ahead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <!-- side view -->
+      <path class="shape" d="M30,150 L30,120 Q32,108 60,104 L95,78 Q102,72 115,72 L170,72 Q182,72 190,80 L212,104 Q232,108 232,122 L232,150 z"/>
+      <circle class="wheel" cx="72" cy="152" r="20"/><circle class="wheel" cx="190" cy="152" r="20"/>
+      <path class="arrow" d="M100,45 A40,40 0 0 1 165,45" marker-end="url(#ah)" marker-start="url(#ah)"/>
+      <text x="132" y="22" text-anchor="middle">Pitch</text>
+      <path class="arrow" d="M250,85 L250,135" marker-end="url(#ah)" marker-start="url(#ah)"/>
+      <text x="260" y="115">Heave</text><text class="lbl2" x="132" y="225" text-anchor="middle">side view</text>
+      <!-- rear view -->
+      <rect class="shape" x="335" y="78" width="110" height="64" rx="12"/>
+      <rect class="wheel" x="322" y="118" width="22" height="54" rx="5"/><rect class="wheel" x="436" y="118" width="22" height="54" rx="5"/>
+      <path class="arrow" d="M352,58 A44,44 0 0 1 428,58" marker-end="url(#ah)" marker-start="url(#ah)"/>
+      <text x="390" y="34" text-anchor="middle">Roll</text><text class="lbl2" x="390" y="225" text-anchor="middle">rear view</text>
+      <!-- top view -->
+      <rect class="shape" x="560" y="50" width="80" height="140" rx="14"/>
+      <rect class="wheel" x="548" y="66" width="14" height="34" rx="4"/><rect class="wheel" x="638" y="66" width="14" height="34" rx="4"/>
+      <rect class="wheel" x="548" y="142" width="14" height="34" rx="4"/><rect class="wheel" x="638" y="142" width="14" height="34" rx="4"/>
+      <path class="arrow" d="M572,120 A28,28 0 1 1 600,148" marker-end="url(#ah)"/>
+      <text x="700" y="124" text-anchor="middle">Yaw</text><text class="lbl2" x="600" y="225" text-anchor="middle">top view</text>
+    </svg>
+  </figure>
+  <ul>
+    <li><span class="term">Heave</span>: the whole body moves up and down.</li>
+    <li><span class="term">Pitch</span>: nose down under braking, nose up under acceleration.</li>
+    <li><span class="term">Roll</span>: the body leans towards the outside of a corner.</li>
+    <li><span class="term">Yaw</span>: the car rotates about a vertical axis. This is what turning is.</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Slip angle, understeer, oversteer</h2>
+  <div class="cols">
+    <div>
+      <p>A tyre only produces side force when it travels slightly sideways. The angle between where the wheel points and where it actually goes is the <span class="term">slip angle</span>.</p>
+      <ul>
+        <li><span class="term">Understeer</span>: the front tyres need more slip angle than the rear. The car runs wide.</li>
+        <li><span class="term">Oversteer</span>: the rear tyres need more. The tail steps out and the car tightens its line.</li>
+      </ul>
+      <p>Road cars are tuned for mild understeer: an ordinary driver corrects it instinctively by slowing down.</p>
+    </div>
+    <figure>
+      <svg class="dg" viewBox="0 0 420 330" role="img" aria-label="A right-hand corner with three paths: neutral, understeer running wide, oversteer turning in too much">
+        <path class="road" d="M100,320 L100,200 Q100,70 250,70 L410,70"/>
+        <path class="p1" d="M100,320 L100,200 Q100,70 250,70 L330,70"/>
+        <path class="p2" d="M100,320 L100,200 Q96,60 215,22"/>
+        <path class="p3" d="M100,320 L100,200 Q106,120 200,128"/>
+        <rect class="shape" x="-17" y="-9" width="34" height="18" rx="4" transform="translate(345 70)"/>
+        <rect class="shape" x="-17" y="-9" width="34" height="18" rx="4" transform="translate(228 16) rotate(-28)"/>
+        <rect class="shape" x="-17" y="-9" width="34" height="18" rx="4" transform="translate(212 132) rotate(42)"/>
+        <text x="300" y="100">Neutral</text>
+        <text x="250" y="24">Understeer</text>
+        <text x="236" y="150">Oversteer</text>
+      </svg>
+    </figure>
+  </div>
+  <aside class="note">The full definition, with the understeer gradient, comes in module 1 once the tyre curve is known. Here we only need the picture.</aside>
+</section>
+
+<section class="screen">
+  <h2>The frequency map of ride comfort</h2>
+  <figure>
+    <svg class="dg" viewBox="0 0 840 200" role="img" aria-label="Frequency bands: body 1 to 2 hertz, human sensitivity 4 to 8 hertz, wheel hop 10 to 15 hertz, harshness above 20 hertz">
+      <line class="axisl" x1="20" x2="820" y1="120" y2="120"/>
+      <rect class="b1" x="155" y="70" width="135" height="50" rx="4"/>
+      <rect class="b2" x="425" y="70" width="135" height="50" rx="4"/>
+      <rect class="b3" x="604" y="70" width="79" height="50" rx="4"/>
+      <rect class="b4" x="739" y="70" width="81" height="50" rx="4"/>
+      <text x="222" y="55" text-anchor="middle">Body on its springs</text>
+      <text x="492" y="55" text-anchor="middle">Human body most sensitive</text>
+      <text x="643" y="30" text-anchor="middle">Wheel hop</text>
+      <text x="780" y="55" text-anchor="middle">Harshness</text>
+      <g class="lbl2" text-anchor="middle">
+        <text x="20" y="142">0.5</text><text x="155" y="142">1</text><text x="290" y="142">2</text><text x="425" y="142">4</text>
+        <text x="560" y="142">8</text><text x="604" y="160">10</text><text x="683" y="142">15</text><text x="739" y="160">20</text><text x="820" y="142">30</text>
+        <text x="420" y="188">Frequency (Hz, log scale)</text>
+      </g>
+    </svg>
+  </figure>
+  <ul>
+    <li><b>1 to 2 Hz, <span class="term">primary ride</span></b>: the body floats on its springs. Heave, pitch and roll live here.</li>
+    <li><b>4 to 8 Hz</b>: the range where a seated person is most sensitive to vertical vibration. Keep energy out of it.</li>
+    <li><b>10 to 15 Hz, <span class="term">wheel hop</span></b>: the wheel bounces between the tyre and the spring.</li>
+    <li><b>Above 20 Hz, <span class="term">secondary ride</span></b>: tyres and <span class="term">bushings</span> do the filtering.</li>
+  </ul>
+  <aside class="note">The gap between 2 and 10 Hz is not an accident. A heavy body on a soft spring and a light wheel on a stiff tyre give two resonances a decade apart, with the human-sensitive band in the valley between them.</aside>
+</section>
+
+<section class="screen">
+  <h2>Who acts on what?</h2>
+  <p>Pick a component. The bars give a first idea of how strongly it acts on each attribute.</p>
+  <div data-sim="component-map"></div>
+  <p class="small">Indicative ratings, open to debate. The complete matrix is built in module 11.</p>
+  <aside class="note">Good discussion: which component has the most "strong" marks, and why are tyres developed with the tyre maker in parallel with everything else?</aside>
+</section>
+
+<section class="screen">
+  <h2>The roadmap</h2>
+  <p>We go from what is frozen early and expensive to change, towards what is adjusted late and quickly.</p>
+  <table>
+    <tr><th>#</th><th>Module</th><th>Why here</th></tr>
+    <tr><td>1</td><td>Tyres</td><td>Everything is read through them</td></tr>
+    <tr><td>2</td><td>Suspension <span class="term">kinematics</span></td><td><span class="term">Hardpoints</span> are architecture</td></tr>
+    <tr><td>3</td><td>Elasto-kinematics</td><td><span class="term">Compliance</span> builds on the kinematics</td></tr>
+    <tr><td>4</td><td><span class="term">Springs</span></td><td>Body frequencies and <span class="term">ride height</span></td></tr>
+    <tr><td>5</td><td><span class="term">Anti-roll bars</span></td><td>Roll and balance, once springs are known</td></tr>
+    <tr><td>6</td><td><span class="term">Bump stops</span></td><td>They extend the springs at the end of travel</td></tr>
+    <tr><td>7</td><td><span class="term">Dampers</span></td><td>Transient behaviour: the most iterated part</td></tr>
+    <tr><td>8</td><td>Steering</td><td>Depends on the front axle and the tyre</td></tr>
+    <tr><td>9</td><td>Braking</td><td>Balance and stability on a settled chassis</td></tr>
+    <tr><td>10</td><td><span class="term">Static alignment</span></td><td>Final trim</td></tr>
+    <tr><td>11</td><td>Validation &amp; synthesis</td><td>And back around the loop</td></tr>
+  </table>
+  <aside class="note">In a real project these steps overlap and loop. A damper change can send you back to the bump stops; a tyre update late in the project can reopen everything.</aside>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Give one measurable criterion for each of the four attributes.</summary>
+    <p>For example: roll gradient (handling), seat-rail acceleration on a given road (ride), steering-wheel torque against lateral acceleration (steering), stopping distance from 100 km/h (braking).</p></details>
+  <details class="quiz"><summary>A second car is 100 kg heavier with the same centre of gravity height and track. What happens to the load transfer at 0.5 g?</summary>
+    <p>It grows in proportion to the mass, about 7 %. As a share of the car's weight it does not change.</p></details>
+  <details class="quiz"><summary>Why does the body resonate near 1 Hz and the wheel near 12 Hz?</summary>
+    <p>The body is heavy and sits on a soft spring. The wheel is about ten times lighter and sits on the tyre, which is about ten times stiffer than the spring.</p></details>
+  <details class="quiz"><summary>Why are dampers tuned after springs and anti-roll bars?</summary>
+    <p>Dampers control movement around an operating point. Springs, bars and bump stops define that point, so changing them afterwards would undo the damper work.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/sim/component-map.js"></script>
+</body>
+</html>

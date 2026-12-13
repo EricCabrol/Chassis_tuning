@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 · Bump stops — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="6">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 6</p>
+  <h1>Bump stops</h1>
+  <p class="lead">The name suggests a last-resort buffer. On a modern car it is a second spring, shaped with care, that is in use far more often than most people think.</p>
+  <ul>
+    <li>Why the spring cannot do the job alone</li>
+    <li>The complete force curve of a suspension</li>
+    <li>Simulator: an empty car, a laden car, a large bump</li>
+    <li>Bump stops in corners</li>
+    <li>The other end of the travel: rebound stops</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>The spring runs out of room</h2>
+  <p>Module 4 ended on a problem. A comfortable spring is soft, so the rear of our saloon sinks about 70 mm when fully <span class="term">laden</span>. The <span class="term">suspension travel</span> available in compression is hardly more than that.</p>
+  <p>A stiffer spring would fix the laden car and spoil the empty one. The answer is a spring that becomes stiffer only when needed.</p>
+  <p class="big">The bump stop is a progressive spring that joins in part-way through the travel.</p>
+  <ul>
+    <li>A cone of microcellular polyurethane foam, usually on the damper rod</li>
+    <li>Very soft at first contact, very stiff when fully crushed</li>
+    <li>Typically touched after 20 to 40 mm of compression from the empty <span class="term">ride height</span></li>
+  </ul>
+  <aside class="note">Take one to class if you can. Students expect a rubber block; the length and softness of a real bump stop is the lesson.</aside>
+</section>
+
+<section class="screen">
+  <h2>The complete force curve</h2>
+  <p>Seen from the wheel, the suspension is not one spring but a curve in three parts.</p>
+  <div class="cols">
+    <div class="card c3"><h3>Rebound end</h3><p>The <span class="term">rebound stop</span> catches the wheel before the damper reaches full extension.</p></div>
+    <div class="card c1"><h3>Middle</h3><p>The <span class="term">spring</span> alone: linear, and tuned for ride as in module 4.</p></div>
+    <div class="card c2"><h3>Bump end</h3><p>Spring plus <span class="term">bump stop</span>: the rate climbs, gently at first, then steeply.</p></div>
+  </div>
+  <p>The tuning parameters are the clearance before contact, the length of the stop, and its shape, which sets how quickly the force builds.</p>
+  <details class="eq"><summary>Rate at the wheel, on the stop</summary>
+    <p class="formula">\[ k_\text{wheel} = k_\text{spring}\, MR_s^2 + k_\text{stop}(x)\, MR_d^2 \]</p>
+    <p>The stop usually sits on the damper, so it has the damper's motion ratio \(MR_d\), and its own stiffness \(k_\text{stop}\) depends on how far it is crushed.</p>
+  </details>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: load, and a large bump</h2>
+  <div data-sim="quarter-car" data-mode="stops"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li><b>Empty</b>: on the lower chart the blue dot is the rest position, the orange dot the deepest point reached on the bump.</li>
+      <li><b>Laden</b>: the car now rests on the stop. It has sunk less than the 70 mm the spring alone would give, and the ride frequency has gone up instead of down: the stop adds stiffness faster than the load adds mass.</li>
+      <li><b>Bump stop removed</b>: note the sag, the ride frequency and the deepest compression. A real suspension has about 100 mm available, so this car would hit metal.</li>
+      <li><b>Short hard stop</b>: the same deepest compression as the long stop, reached much more abruptly. Compare the peak body acceleration.</li>
+    </ol>
+  </details>
+  <aside class="note">On the lower chart the dashed line is the spring alone. The stop is modelled as a force growing with the square of its crush; a real one is measured and has a more complex shape.</aside>
+</section>
+
+<section class="screen">
+  <h2>Three jobs at once</h2>
+  <div class="cols">
+    <div class="card c1"><h3>Carrying load</h3><p>Keeps the laden car off its limits, and stops the ride frequency collapsing as the load grows.</p></div>
+    <div class="card c2"><h3>Large inputs</h3><p>Absorbs a pothole or a speed bump progressively, instead of a metal-to-metal impact.</p></div>
+    <div class="card c3"><h3>Cornering</h3><p>The outside wheel compresses onto its stop: roll stiffness rises as the car leans.</p></div>
+  </div>
+  <p>The third job matters most for handling. A stop adds roll stiffness at one axle only, and only at high lateral acceleration, so it shifts the balance near the limit.</p>
+  <ul>
+    <li>Front stops touching first: understeer grows at the limit. The safe choice for a family car.</li>
+    <li>Rear stops touching first, or when laden: the rear loses grip earlier. A fully loaded car must be checked in an emergency <span class="term">lane change</span>.</li>
+  </ul>
+  <aside class="note">This is why handling is always validated laden as well as empty. Load brings the rear onto its stops and moves the weight rearwards at the same time: both push towards oversteer.</aside>
+</section>
+
+<section class="screen">
+  <h2>The other end: rebound</h2>
+  <p>When a wheel drops into a hole, or when the inside wheels extend in a corner, something must stop the suspension before the damper tops out.</p>
+  <ul>
+    <li><b>Elastic stop inside the damper</b>: the basic solution. Abrupt if it is short.</li>
+    <li><b><span class="term">Rebound spring</span></b>: a coil spring inside the damper that starts working early in extension. In a corner it holds the inside wheel back and so adds roll stiffness without a bigger bar.</li>
+    <li><b><span class="term">Hydraulic rebound stop</span></b>: a second small piston that dissipates energy instead of storing it. No kick-back, no noise.</li>
+  </ul>
+  <p>Hydraulic stops exist on the compression side too. Because they absorb energy, they allow a softer main spring and elastic stop.</p>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>Early, long, soft stop</th><th>Late, short, hard stop</th></tr>
+    <tr><td>Ride when empty</td><td>Stop felt on medium bumps</td><td>Free travel, linear feel</td></tr>
+    <tr><td>Ride when laden</td><td>Supported, progressive</td><td>Wallows, then hits</td></tr>
+    <tr><td>Large impacts</td><td>Absorbed</td><td>Harsh</td></tr>
+    <tr><td>Roll at high lateral acceleration</td><td>Contained progressively</td><td>Sudden change of balance</td></tr>
+    <tr><td>Predictability at the limit</td><td>Good</td><td>Poor</td></tr>
+  </table>
+  <p>For our saloon: long progressive stops, touched after about 30 mm at the front and 45 mm at the rear when empty. They are tuned together with the springs, before the dampers.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Why does the laden car's ride frequency drop less than module 4 predicted?</summary>
+    <p>Module 4 assumed the spring alone. Laden, the suspension rests on the bump stop, whose stiffness adds to the spring's. The frequency can even end up higher than when empty.</p></details>
+  <details class="quiz"><summary>A car is fine empty but snaps into oversteer in a lane change when fully loaded. Where do you look?</summary>
+    <p>At the rear bump stops: clearance and progressivity. Laden, the outside rear wheel reaches the steep part of the stop and the rear roll stiffness jumps.</p></details>
+  <details class="quiz"><summary>What does a rebound spring do in a corner?</summary>
+    <p>It resists the extension of the inside wheel, so it adds roll stiffness, without affecting ride in the middle of the travel.</p></details>
+  <details class="quiz"><summary>Why tune bump stops before dampers?</summary>
+    <p>They are springs: they change the stiffness the damper has to control. Changing them afterwards would undo the damper tuning.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/quarter-car.js"></script>
+</body>
+</html>

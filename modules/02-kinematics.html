@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Suspension kinematics — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="2">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 2</p>
+  <h1>Suspension kinematics</h1>
+  <p class="lead">Where the wheel goes, and how it tilts and steers, as the suspension moves. It is decided by the position of a few pivot points, long before the first prototype exists.</p>
+  <ul>
+    <li>Camber, toe and caster</li>
+    <li>Camber change and the roll centre</li>
+    <li>Simulator: move a pivot, watch the consequences</li>
+    <li>Steering with the suspension: bump steer and roll steer</li>
+    <li>The side view: dive, squat and the steering axis</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Pure geometry</h2>
+  <p><span class="term">Kinematics</span> treats every link as perfectly rigid and every joint as perfect. The wheel's path is then fixed by the <span class="term">hardpoints</span>: the coordinates of each pivot.</p>
+  <figure>
+    <svg class="dg" viewBox="0 0 760 210" role="img" aria-label="Camber seen from the front, toe seen from above, caster seen from the side">
+      <line class="axisl" x1="40" x2="220" y1="170" y2="170"/>
+      <rect class="wheel" x="-16" y="-70" width="32" height="140" rx="8" transform="translate(130 100) rotate(-9)"/>
+      <line class="p2" x1="130" x2="130" y1="20" y2="170"/>
+      <text x="130" y="200" text-anchor="middle">Camber</text><text class="lbl2" x="205" y="40" text-anchor="middle">front view</text>
+      <rect class="wheel" x="-13" y="-48" width="26" height="96" rx="6" transform="translate(330 95) rotate(7)"/>
+      <rect class="wheel" x="-13" y="-48" width="26" height="96" rx="6" transform="translate(440 95) rotate(-7)"/>
+      <line class="p2" x1="330" x2="330" y1="30" y2="160"/><line class="p2" x1="440" x2="440" y1="30" y2="160"/>
+      <text x="385" y="200" text-anchor="middle">Toe (here: toe-in)</text><text class="lbl2" x="385" y="22" text-anchor="middle">top view, front of car up</text>
+      <line class="axisl" x1="560" x2="740" y1="170" y2="170"/>
+      <circle class="shape" cx="650" cy="110" r="60"/>
+      <line class="p1" x1="672" x2="622" y1="20" y2="180"/>
+      <line class="p2" x1="650" x2="650" y1="20" y2="170"/>
+      <text x="650" y="200" text-anchor="middle">Caster</text><text class="lbl2" x="590" y="40" text-anchor="middle">side view, front →</text>
+    </svg>
+  </figure>
+  <ul>
+    <li><span class="term">Camber</span>: the wheel leans in or out. Negative means the top leans towards the car.</li>
+    <li><span class="term">Toe</span>: the wheels point slightly inwards (<span class="term">toe-in</span>) or outwards (<span class="term">toe-out</span>).</li>
+    <li><span class="term">Caster</span>: the steering axis is tilted backwards at the top.</li>
+  </ul>
+  <aside class="note">Kinematics is frozen very early, with the platform. A tuning engineer who wants to move a hardpoint by 10 mm three years later will need a very good reason and a large budget.</aside>
+</section>
+
+<section class="screen">
+  <h2>Camber change</h2>
+  <p>When the body rolls, the wheels roll with it. The outside tyre, the one doing most of the work, leans the wrong way and loses grip.</p>
+  <p>A well-designed suspension tilts the wheel back as it compresses: <span class="term">camber gain</span>. It recovers part of what roll takes away.</p>
+  <ul>
+    <li><span class="term">MacPherson strut</span>: recovers little, typically a fifth to a quarter of the roll angle.</li>
+    <li><span class="term">Double wishbone</span>: the designer chooses, by making the upper arm shorter than the lower one.</li>
+    <li>Too much camber gain hurts straight-line braking and ride on bumps, where both wheels compress together.</li>
+  </ul>
+  <aside class="note">This is one reason strut cars rely on static negative camber and on limiting roll, while wishbone cars can run softer in roll for the same tyre attitude.</aside>
+</section>
+
+<section class="screen">
+  <h2>The roll centre</h2>
+  <p>Seen from the front, the body rolls about a point: the <span class="term">roll centre</span>. It is found from the <span class="term">instant centre</span> of each wheel's motion. Front and rear roll centres together define the <span class="term">roll axis</span>.</p>
+  <p>Its height splits the cornering force into two paths:</p>
+  <div class="cols">
+    <div class="card c1"><h3>Through the links</h3><p>Immediate, causes no roll. Larger when the roll centre is high.</p></div>
+    <div class="card c2"><h3>Through springs and bars</h3><p>Arrives as the body rolls. This is the part the tuning engineer can adjust.</p></div>
+  </div>
+  <ul>
+    <li>High roll centre: less roll, but the body is lifted in corners (<span class="term">jacking</span>) and the track changes over bumps.</li>
+    <li>Low roll centre: more roll, calmer over bumps.</li>
+    <li>Typical saloon: 30 to 100 mm at the front, higher at the rear.</li>
+  </ul>
+  <details class="eq"><summary>Why the centre of gravity height above the roll axis matters</summary>
+    <p class="formula">\[ M_\text{roll} = m_s \, a_y \, (h - h_\text{rc}) \]</p>
+    <p>The roll moment is the sprung mass times the lateral acceleration times the distance between the centre of gravity and the roll axis. Raise the roll axis and the body rolls less.</p>
+  </details>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: move a pivot</h2>
+  <div data-sim="kinematics"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li>Sweep the wheel travel on the <b>MacPherson strut</b>. The roll centre drops quickly as the wheel rises.</li>
+      <li>Choose <b>car lowered 40 mm</b>. The roll centre is now near or below the ground: lowering springs alone make a strut car roll more, not less.</li>
+      <li>Choose <b>Double wishbone</b> and compare "Camber recovered in roll".</li>
+      <li><b>Wishbones equal and parallel</b>: no camber change at all, roll centre on the ground. Then shorten the upper arm by moving its inner pivot outwards.</li>
+    </ol>
+  </details>
+  <aside class="note">Two-dimensional front view, both wheels moving together. A real suspension is three-dimensional and also steers as it moves; the principles are the same.</aside>
+</section>
+
+<section class="screen">
+  <h2>Steering with the suspension</h2>
+  <p>If the <span class="term">tie rod</span> and the suspension arm do not follow matching arcs, the wheel steers as it moves up and down: <span class="term">bump steer</span>. In a corner the two sides move in opposite directions, so it becomes <span class="term">roll steer</span>.</p>
+  <table>
+    <tr><th>Axle</th><th>Usual target</th><th>Effect</th></tr>
+    <tr><td>Front</td><td>Slight toe-out as the wheel rises</td><td>The outside wheel steers out of the corner: understeer, stable</td></tr>
+    <tr><td>Rear</td><td>Slight toe-in as the wheel rises</td><td>The outside wheel steers into the corner: the rear follows, stable</td></tr>
+  </table>
+  <p>On our saloon's <span class="term">twist beam</span>, the two wheels are joined by a beam that twists in roll. Roll steer is set by the height and angle of the two body mounts, and camber in roll falls between that of a <span class="term">trailing arm</span> and that of a rigid axle, depending on where the beam sits along the arms.</p>
+  <aside class="note">Bump steer must stay small: on a rough straight road it makes the car wander. The targets are a few hundredths of a degree per millimetre.</aside>
+</section>
+
+<section class="screen">
+  <h2>The side view</h2>
+  <div class="cols">
+    <div class="card"><h3>Dive and squat</h3>
+      <p>Tilting the arm pivots in side view makes braking and driving forces push the body up as well as along. <span class="term">Anti-dive</span> and <span class="term">anti-squat</span> reduce pitch without stiffer springs.</p>
+      <p>Too much makes the suspension harsh over bumps while braking.</p></div>
+    <div class="card"><h3>The steering axis</h3>
+      <p><span class="term">Caster</span> gives <span class="term">mechanical trail</span>: self-centring and steering weight.</p>
+      <p><span class="term">Kingpin inclination</span> and <span class="term">scrub radius</span> decide how braking and driving forces pull on the steering.</p></div>
+    <div class="card"><h3>Turning circle</h3>
+      <p>In a tight turn the inside wheel must steer more than the outside one: <span class="term">Ackermann geometry</span>.</p>
+      <p>Matters at parking speeds; less so at speed, where slip angles dominate.</p></div>
+  </div>
+  <aside class="note">Modules 8 and 9 use these: trail for steering effort, scrub radius for braking on surfaces with different grip left and right.</aside>
+</section>
+
+<section class="screen">
+  <h2>Four architectures</h2>
+  <table>
+    <tr><th></th><th>Strengths</th><th>Limits</th></tr>
+    <tr><td><span class="term">MacPherson strut</span></td><td>Cheap, compact, leaves room for a transverse engine</td><td>Little camber gain; roll centre moves a lot; friction in the strut</td></tr>
+    <tr><td><span class="term">Twist beam</span></td><td>Cheap, light, flat boot floor, built-in roll stiffness</td><td>Camber and toe are coupled; little freedom to tune</td></tr>
+    <tr><td><span class="term">Double wishbone</span></td><td>Camber and roll centre chosen freely; low friction</td><td>Cost, width, more parts</td></tr>
+    <tr><td><span class="term">Multilink</span></td><td>Each behaviour tuned almost independently</td><td>Cost, complexity, many bushings to tune</td></tr>
+  </table>
+  <p>Our saloon uses the first two. The sports car of Part 2 uses the last two.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>An owner fits springs 40 mm shorter to a strut car "to reduce roll". What actually happens?</summary>
+    <p>The centre of gravity drops 40 mm but the roll centre drops much more, so the roll moment arm grows. Unless the new springs are also much stiffer, the car rolls more, and it has lost bump travel.</p></details>
+  <details class="quiz"><summary>Why is toe-in in bump wanted at the rear axle?</summary>
+    <p>In a corner the loaded outside rear wheel steers into the turn, so the rear axle builds side force sooner and follows the front. The car feels stable.</p></details>
+  <details class="quiz"><summary>What does a high roll centre cost?</summary>
+    <p>Jacking in corners and lateral scrub of the tyre over bumps, which disturbs the car on a rough straight road.</p></details>
+  <details class="quiz"><summary>Which of these can still be changed during tuning: hardpoints, spring rates, bushing stiffness, static toe?</summary>
+    <p>The last three. Hardpoints are architecture; at best a few have small adjustment ranges.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/kinematics.js"></script>
+</body>
+</html>

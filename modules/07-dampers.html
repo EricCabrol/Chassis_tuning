@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 · Dampers — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="7">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 7</p>
+  <h1>Dampers</h1>
+  <p class="lead">Springs, bars and stops decide where the car settles. Dampers decide how it gets there. They are tuned last, and they are tuned the longest.</p>
+  <ul>
+    <li>What damping is, and how much is enough</li>
+    <li>Simulator: the fundamental compromise</li>
+    <li>The force-velocity curve: low speed, high speed</li>
+    <li>Rebound and compression</li>
+    <li>Simulator: shaping the curve</li>
+    <li>How dampers are tuned in practice</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>What a damper does</h2>
+  <p>A <span class="term">spring</span> stores energy and returns it. A <span class="term">damper</span> turns movement into heat. Its force depends on how fast it is moving, not on where it is.</p>
+  <div class="cols">
+    <div class="card c1"><h3>Body control</h3><p>Stops the body bouncing, pitching and rolling after a disturbance. Around 1 to 2 Hz.</p></div>
+    <div class="card c2"><h3>Wheel control</h3><p>Keeps the tyre on the road instead of hopping. Around 12 Hz.</p></div>
+    <div class="card c3"><h3>Transient handling</h3><p>Shapes how roll and pitch build up when the driver steers or brakes.</p></div>
+  </div>
+  <details class="eq"><summary>Damping ratio</summary>
+    <p class="formula">\[ \zeta = \frac{c}{2\sqrt{k_\text{wheel}\, m_s}} \]</p>
+    <p>\(\zeta = 1\) is the smallest damping that returns to rest without overshoot. Comfort cars sit around 0.2 to 0.3 for body movements, sporty cars 0.4 and above.</p>
+  </details>
+  <aside class="note">Dampers are still called shock absorbers in many places. The name is misleading: the spring and the tyre absorb the shock, the damper controls what happens afterwards.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: the fundamental compromise</h2>
+  <div data-sim="quarter-car"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li>Lower the damper to 600 N·s/m. The body keeps bouncing; on the lower chart the peak near 1 Hz is tall.</li>
+      <li>Raise it to 4 000. The bounce is gone, but look at the lower chart between 2 and 10 Hz: the curve is now higher.</li>
+      <li>Find the frequency where all the curves cross. Below it damping helps; above it damping hurts.</li>
+    </ol>
+  </details>
+  <aside class="note">The crossing point is at about 1.4 times the ride frequency. Above it, a damper transmits road movement to the body: this is exactly the 4 to 8 Hz range where people are most sensitive. No single damping value is good everywhere.</aside>
+</section>
+
+<section class="screen">
+  <h2>One damper, two jobs, two speeds</h2>
+  <p>The way out of the compromise: body movements and bump impacts happen at very different damper speeds.</p>
+  <table>
+    <tr><th></th><th>Damper speed</th><th>What is wanted</th></tr>
+    <tr><td><span class="term">Low-speed damping</span></td><td class="num">below about 0.3 m/s</td><td>Firm: body control, roll and pitch in manoeuvres, steering response</td></tr>
+    <tr><td><span class="term">High-speed damping</span></td><td class="num">above about 0.3 m/s</td><td>Gentle: let the wheel swallow sharp bumps without kicking the body</td></tr>
+  </table>
+  <p>So the <span class="term">force-velocity curve</span> is steep at first, then bends over. The bend is the <span class="term">blow-off</span>: valves open and limit the force.</p>
+  <p>"Speed" here means the speed of the damper rod, not of the car.</p>
+  <aside class="note">The low-speed part is felt in every lane change and on every motorway undulation. The high-speed part is felt on broken surfaces. Good ride engineers tune them almost as separate components.</aside>
+</section>
+
+<section class="screen">
+  <h2>Rebound and compression</h2>
+  <p>A damper is also asymmetric: it resists extension more than <span class="term">compression</span>, typically two to three times more.</p>
+  <ul>
+    <li><b>Compression</b>: a bump pushes the wheel up. A strong damper would pass that push straight to the body. Keep it light.</li>
+    <li><b><span class="term">Rebound</span></b>: the compressed spring pushes body and wheel apart again. This is the stored energy that must be dissipated. Make it firm.</li>
+  </ul>
+  <p>Too much rebound compared with compression has its own fault: over a series of bumps the wheel is pushed up easily and held up, so the car is pulled down a little at each one.</p>
+  <aside class="note">The front-to-rear balance of damping matters as much as the level. Dampers act while the body is still moving, before springs and bars have settled: they set the balance during turn-in, when the driver is forming an opinion of the car.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: shaping the curve</h2>
+  <div data-sim="quarter-car" data-mode="damper"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li>Start from <b>Same force both ways</b>, then choose <b>Road car</b>. Compare the peak body acceleration over the bump.</li>
+      <li>On the road car, move the blow-off speed up to 1.5 m/s: the comfort gain disappears.</li>
+      <li><b>Too little damping</b>: the lowest peak acceleration of all, and a body that is still moving two seconds later. Comfort is not only about the first impact.</li>
+      <li>Switch the road input to the kerb step and compare the body overshoot between presets.</li>
+    </ol>
+  </details>
+  <aside class="note">The curve here has two straight segments per direction. A real one is measured on a dynamometer and tuned at four to six speeds in each direction. Friction and gas pressure, not modelled, matter for small movements.</aside>
+</section>
+
+<section class="screen">
+  <h2>Inside the damper</h2>
+  <div class="cols">
+    <div class="card"><h3><span class="term">Twin-tube</span></h3>
+      <ul><li>Standard on saloons</li><li>Low <span class="term">gas pressure</span>, low friction</li><li>Compact, cheap</li><li>Oil can foam when worked hard</li></ul></div>
+    <div class="card"><h3><span class="term">Monotube</span></h3>
+      <ul><li>Common on sporty cars</li><li>High gas pressure, consistent when hot</li><li>Larger piston: finer control</li><li>More friction, more cost</li></ul></div>
+  </div>
+  <ul>
+    <li><b><span class="term">Valving</span></b>: stacks of thin steel discs over holes in the piston. Their number, thickness and diameter draw the force curve.</li>
+    <li><b><span class="term">Friction</span></b>: on a strut the damper also guides the wheel, so side loads create friction. It blocks small movements and makes the ride feel wooden.</li>
+    <li><b><span class="term">Adaptive dampers</span></b>: a valve controlled by electronics changes the curve in milliseconds. They widen the compromise; they do not remove it.</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>How dampers are tuned</h2>
+  <ol>
+    <li>Start from a calculated curve giving the target damping ratios, front and rear.</li>
+    <li>Build the dampers so they can be taken apart. A workshop truck follows the test cars.</li>
+    <li>Drive a fixed loop: motorway undulations, broken town roads, a handling course.</li>
+    <li>Change one thing, rebuild, drive again. Compare back to back with the previous setting.</li>
+    <li>Repeat, empty and laden, on each tyre and each engine version.</li>
+  </ol>
+  <p>A damper tuning campaign for one car easily runs to hundreds of builds. It is the last major step, because every earlier change would have undone it.</p>
+  <aside class="note">The judgement is mostly subjective, supported by measurement. The engineer is listening for many things at once: float, harshness, head toss, steering response, noise from the valves.</aside>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>Less damping</th><th>More damping</th></tr>
+    <tr><td>Motorway undulations</td><td>Floats, keeps moving</td><td>Settles at once</td></tr>
+    <tr><td>Small sharp bumps</td><td>Filtered</td><td>Transmitted to the body</td></tr>
+    <tr><td>Steering response</td><td>Body lags behind</td><td>Immediate, connected</td></tr>
+    <tr><td>Wheel control on rough roads</td><td>Wheel hop, less grip</td><td>Good, until the tyre is hammered</td></tr>
+    <tr><td>Perceived quality</td><td>"Soft", "vague"</td><td>"Tight", then "harsh"</td></tr>
+  </table>
+  <p>For our saloon: a damping ratio near 0.3, rebound about twice compression, and an early blow-off.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Why can a damper make ride comfort worse?</summary>
+    <p>Above about 1.4 times the ride frequency it links the body to the road instead of isolating it. More damping means more of the road's fast movements reach the cabin.</p></details>
+  <details class="quiz"><summary>Why is rebound damping stronger than compression damping?</summary>
+    <p>Compression force adds to the bump's push on the body, so it is kept low. The energy stored in the spring is then removed on the way back.</p></details>
+  <details class="quiz"><summary>The car feels well controlled on the motorway but crashes over potholes. Which part of the curve do you change?</summary>
+    <p>The high-speed part: an earlier or softer blow-off, leaving the low-speed damping alone.</p></details>
+  <details class="quiz"><summary>The springs are made 30 % stiffer late in the project. What happens to the dampers?</summary>
+    <p>The damping ratio falls by about 12 %, since it goes with the square root of stiffness, and the balance of the whole curve shifts. The dampers must be re-tuned.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/quarter-car.js"></script>
+</body>
+</html>

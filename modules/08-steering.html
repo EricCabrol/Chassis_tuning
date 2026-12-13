@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 · Steering — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="8">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 8</p>
+  <h1>Steering</h1>
+  <p class="lead">The steering wheel is where the driver gives orders and where the car answers back. Almost everything tuned so far ends up being judged through it.</p>
+  <ul>
+    <li>The chain from the hands to the tyres</li>
+    <li>Where steering effort comes from</li>
+    <li>Electric assistance: what is calibrated</li>
+    <li>Simulator: torque and angle in a corner</li>
+    <li>What "good steering" means, and what spoils it</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>From the hands to the tyres</h2>
+  <p>Steering wheel, <span class="term">steering column</span>, pinion and <span class="term">rack</span>, <span class="term">tie rods</span>, <span class="term" data-key="knuckle">knuckles</span>, tyres. The chain works in both directions: angle goes down, torque comes back up.</p>
+  <table>
+    <tr><th></th><th>Saloon</th><th>Sports car</th></tr>
+    <tr><td><span class="term">Steering ratio</span></td><td class="num">about 15 : 1</td><td class="num">about 12.5 : 1</td></tr>
+    <tr><td>Turns of the wheel, lock to lock</td><td class="num">2.7</td><td class="num">2.2</td></tr>
+  </table>
+  <ul>
+    <li>A lower ratio is more direct: less wheel angle for the same corner, and more effort.</li>
+    <li>Too direct, and the car is nervous on the motorway. Many racks are now variable: slower around the centre, quicker towards the locks.</li>
+  </ul>
+  <aside class="note">Every link in the chain has stiffness and friction. Friction hides small forces from the driver; lack of stiffness delays the response. Both read as "vague".</aside>
+</section>
+
+<section class="screen">
+  <h2>Where the effort comes from</h2>
+  <p>In a corner the front tyres push sideways on the road. That force acts behind the steering axis and tries to straighten the wheels. The driver feels it as torque.</p>
+  <div class="cols">
+    <div class="card c1"><h3><span class="term">Mechanical trail</span></h3><p>Set by <span class="term">caster</span>. Constant: it gives effort in proportion to the cornering force.</p></div>
+    <div class="card c2"><h3><span class="term">Pneumatic trail</span></h3><p>Comes from the tyre. It shrinks as the tyre nears its limit, so the steering goes light.</p></div>
+  </div>
+  <p>The balance between the two decides how much warning the driver gets. Much caster: stable and weighty, but the tyre's message is drowned. Little caster: the steering talks, and may go too light.</p>
+  <details class="eq"><summary>Torque at the steering wheel, without assistance</summary>
+    <p class="formula">\[ T = \frac{F_{y,\text{front}} \, (t_m + t_p)}{i_s} \]</p>
+    <p>\(F_{y,\text{front}}\) is the side force of the front axle, \(t_m\) and \(t_p\) the mechanical and pneumatic trails, \(i_s\) the steering ratio. At 0.5 g on our saloon: about 3 600 N with 30 mm of total trail and a ratio of 15, close to 7 N·m. Too heavy: hence the assistance.</p>
+  </details>
+</section>
+
+<section class="screen">
+  <h2>Electric assistance</h2>
+  <p>With <span class="term">electric power steering</span>, a motor on the column or the rack adds torque. A sensor measures what the driver applies, and software decides how much to add.</p>
+  <ul>
+    <li><b><span class="term">Boost curve</span></b>: how much <span class="term">assist</span> for a given driver torque. Little near the centre, a lot at parking.</li>
+    <li><b>Speed dependence</b>: light in town, firmer on the motorway.</li>
+    <li><b>Active return</b>: brings the wheel back to centre, where friction would leave it short.</li>
+    <li><b>Damping</b>: stops the wheel oscillating after a quick release.</li>
+    <li><b>Friction and inertia compensation</b>: hides the motor's own mass and drag from the driver.</li>
+  </ul>
+  <p>All of this is calibration: it is tuned late, in software, on a finished chassis. It can polish the steering but cannot create information that the tyres and the front axle do not supply.</p>
+  <aside class="note">A common trap: fixing a chassis problem with steering software. Heavy assistance damping can mask a nervous front axle, and the car then feels numb. Sort the mechanics first.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: torque and angle in a corner</h2>
+  <div data-sim="steering"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li><b>Assistance off</b>: the torque reaches a peak and falls before the grip limit. That fall is the tyre's warning.</li>
+      <li><b>As tuned</b>: the same shape at a third of the effort. <b>Very light steering</b>: the curve is almost flat and the warning is nearly gone.</li>
+      <li>Raise the mechanical trail to 40 mm: heavier, and the torque keeps rising all the way to the grip limit. No more warning.</li>
+      <li>Lower the steering ratio to 12: less angle on the right-hand chart, more torque on the left.</li>
+      <li>Change the speed: at low speed the angle is mostly geometry, at high speed mostly understeer.</li>
+    </ol>
+  </details>
+  <aside class="note">Steady cornering only: no friction, no on-centre effects, no speed-dependent assistance. The assistance is modelled as growing with the square of the driver's torque.</aside>
+</section>
+
+<section class="screen">
+  <h2>What good steering means</h2>
+  <table>
+    <tr><th>Zone</th><th>What is wanted</th><th>What spoils it</th></tr>
+    <tr><td><span class="term">On-centre feel</span></td><td>Effort and response from the first degree; no dead zone</td><td>Friction, soft bushings, tyre <span class="term">relaxation length</span></td></tr>
+    <tr><td>Mid-corner</td><td>Effort growing in step with cornering force</td><td>Too much assistance, too much caster</td></tr>
+    <tr><td>Near the limit</td><td>Effort easing off before the grip ends</td><td>Trail too large, assistance damping too strong</td></tr>
+    <tr><td><span class="term">Self-centring</span></td><td>The wheel returns by itself, smoothly</td><td>Friction, low caster</td></tr>
+    <tr><td>Disturbances</td><td>No <span class="term">kickback</span>, no <span class="term">torque steer</span></td><td>Large <span class="term">scrub radius</span>, unequal driveshafts</td></tr>
+  </table>
+  <aside class="note">Measured criteria exist for each line: torque at 0.1 g, torque gradient, hysteresis in a slow weave at 100 km/h. They are useful to compare cars; the final judgement is still made by hand.</aside>
+</section>
+
+<section class="screen">
+  <h2>The steering depends on everything else</h2>
+  <ul>
+    <li><b>Tyres</b>: cornering stiffness sets the response; pneumatic trail sets the feedback.</li>
+    <li><b>Front compliance</b> (module 3): every tenth of a degree lost in the bushings is a delay at the steering wheel.</li>
+    <li><b>Dampers and bars</b> (modules 5 and 7): the car that rolls quickly and settles at once feels precise, whatever the rack.</li>
+    <li><b>Strut friction</b>: side loads on a <span class="term">MacPherson strut</span> add friction that blurs the centre.</li>
+    <li><b>Front-wheel drive</b>: drive torque passes through the steered wheels and can tug at the steering under power.</li>
+  </ul>
+  <p class="big">Steering feel is not a property of the steering system. It is a property of the whole front of the car.</p>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>One way</th><th>The other way</th></tr>
+    <tr><td>Assistance</td><td>Light: easy in town, numb at speed</td><td>Heavy: informative, tiring when parking</td></tr>
+    <tr><td>Ratio</td><td>Slow: calm on the motorway, busy in hairpins</td><td>Quick: agile, nervous in a straight line</td></tr>
+    <tr><td>Caster</td><td>Low: light, talkative, weak self-centring</td><td>High: stable, strong return, less warning</td></tr>
+    <tr><td>Software damping</td><td>Little: lively, may oscillate</td><td>Much: calm, filtered</td></tr>
+  </table>
+  <p>For our saloon: a ratio near 15, about 3 N·m at 0.4 g, and assistance that fades as speed rises.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Why does the steering go light just before the front tyres lose grip?</summary>
+    <p>The pneumatic trail collapses as the contact patch starts to slide, so the same side force produces less aligning torque.</p></details>
+  <details class="quiz"><summary>What does adding caster do to that warning?</summary>
+    <p>It adds mechanical trail, which does not collapse. The steering is heavier and more stable, and the drop in effort near the limit is smaller.</p></details>
+  <details class="quiz"><summary>The steering feels vague around the straight-ahead. Name three places to look outside the steering system.</summary>
+    <p>Front bushing compliance, tyre sidewall stiffness and pressure, friction in the struts and ball joints. Front toe as well.</p></details>
+  <details class="quiz"><summary>Why is assistance calibration done last?</summary>
+    <p>It is software applied to whatever torque the chassis produces. If tyres, geometry or bushings change afterwards, the calibration is no longer right.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/tyre.js"></script>
+<script src="../assets/sim/steering.js"></script>
+</body>
+</html>

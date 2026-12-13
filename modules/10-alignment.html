@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Static alignment — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="10">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 10</p>
+  <h1>Static alignment</h1>
+  <p class="lead">A few tenths of a degree, set with a spanner at the end of the line. It is the cheapest adjustment on the car and the last one made, and it can undo months of work if it is wrong.</p>
+  <ul>
+    <li>What can be set, and what cannot</li>
+    <li>Toe: stability against wear</li>
+    <li>Camber: grip against wear</li>
+    <li>Why it comes last</li>
+    <li>Tolerances: the car the customer actually gets</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>What is set</h2>
+  <p><span class="term">Static alignment</span> is the angle of each wheel when the car is at rest, at a defined load. The same three angles as in module 2, now as numbers on a specification sheet.</p>
+  <table>
+    <tr><th>Reference saloon</th><th>Front</th><th>Rear</th></tr>
+    <tr><td><span class="term">Toe</span>, total</td><td class="num">0° to 0.1° toe-in</td><td class="num">0.2° to 0.3° toe-in</td></tr>
+    <tr><td><span class="term">Camber</span></td><td class="num">about −0.5°</td><td class="num">about −1.2°</td></tr>
+    <tr><td><span class="term">Caster</span></td><td class="num">about 4°</td><td class="num">–</td></tr>
+    <tr><td>Adjustable in the workshop?</td><td>Toe only, at the <span class="term">tie rods</span></td><td>Nothing</td></tr>
+  </table>
+  <p>On a <span class="term">MacPherson strut</span>, camber and caster follow from the body and the parts. On a <span class="term">twist beam</span>, rear toe and camber are welded in when the axle is made.</p>
+  <aside class="note">That is a real constraint for the tuning team. The rear angles of a twist beam are chosen once, from simulation and prototypes, and then tooled. Getting them wrong means a new axle.</aside>
+</section>
+
+<section class="screen">
+  <h2>Toe</h2>
+  <p>With toe, each tyre runs at a small slip angle even in a straight line. The two sides push against each other: nothing happens, until something disturbs the car.</p>
+  <div class="cols">
+    <div class="card c1"><h3><span class="term">Toe-in</span></h3>
+      <ul><li>Both tyres already loaded: the axle answers at once</li><li>Rear: stability, the standard choice</li><li>Front: calm, steady on the motorway</li></ul></div>
+    <div class="card c2"><h3><span class="term">Toe-out</span></h3>
+      <ul><li>Front: keener <span class="term">turn-in</span>, nervous in a straight line</li><li>Rear: unstable; never on a road car</li></ul></div>
+  </div>
+  <p>The price is the same either way: <span class="term">tyre wear</span> and <span class="term">rolling resistance</span>, both growing quickly with the angle.</p>
+  <p>The value on the sheet is chosen so that the wheels are close to parallel when the car is actually moving, once driving forces and compliance (module 3) have acted.</p>
+  <details class="eq"><summary>Why a tenth of a degree matters</summary>
+    <p class="formula">\[ F_y \approx C_\alpha \, \frac{\text{toe}}{2} \]</p>
+    <p>With 0.3° of total toe, each tyre runs at 0.15° of slip: \(1000 \times 0.15 = 150\) N of side force per tyre, all the time, scrubbing rubber.</p>
+  </details>
+</section>
+
+<section class="screen">
+  <h2>Camber</h2>
+  <p>In a corner the body rolls and the outside tyre leans outwards. Module 2 showed that a strut gives back only a quarter of that. Static negative camber supplies the rest in advance.</p>
+  <ul>
+    <li><b>More negative camber</b>: the outside tyre stays flatter on the road in corners. More grip, sharper response.</li>
+    <li><b>Too much</b>: in a straight line the tyre runs on its inner shoulder. Uneven wear, less grip for braking, and the car follows ruts in the road (<span class="term">tramlining</span>).</li>
+  </ul>
+  <p>Front and rear camber are also a balance tool, like the anti-roll bars: more negative camber at one end gives that end more grip.</p>
+  <aside class="note">Our saloon runs more camber at the rear than at the front. It is one more deliberate source of understeer, and it costs nothing in parts.</aside>
+</section>
+
+<section class="screen">
+  <h2>Why it comes last</h2>
+  <p>Alignment is the final trim because it corrects for everything upstream.</p>
+  <ul>
+    <li>Tyres changed: different cornering stiffness, different sensitivity to camber.</li>
+    <li>Bushings changed: different toe under load, so a different static toe to compensate.</li>
+    <li>Ride height changed: toe and camber move with it, through the kinematics.</li>
+  </ul>
+  <p>It is also specified at a given load. The same car measured empty and laden shows different angles: this is the bump steer and camber gain of module 2, seen at rest.</p>
+  <p class="big">Alignment can refine a good chassis. It cannot rescue a poor one.</p>
+</section>
+
+<section class="screen">
+  <h2>Tolerances</h2>
+  <p>The tuned car is one car. The factory builds hundreds of thousands, each slightly different.</p>
+  <table>
+    <tr><th></th><th>Typical production tolerance</th></tr>
+    <tr><td>Toe, per axle</td><td class="num">± 0.1° to 0.2°</td></tr>
+    <tr><td>Camber</td><td class="num">± 0.5°</td></tr>
+    <tr><td>Left-to-right difference</td><td class="num">checked separately</td></tr>
+  </table>
+  <ul>
+    <li>The tolerance is as large as the effect being tuned. The chassis must stay acceptable at both ends of it.</li>
+    <li>Left-to-right differences make the car <span class="term">pull</span> to one side: the most common alignment complaint.</li>
+    <li>Roads slope for drainage (<span class="term">road crown</span>); some makers build in a small asymmetry so the car tracks straight on a typical road.</li>
+  </ul>
+  <aside class="note">A good exercise for the validation phase: build the car at the worst corners of the tolerance box, for instance minimum rear toe with maximum front toe, and check that stability is still acceptable.</aside>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>Less</th><th>More</th></tr>
+    <tr><td>Rear toe-in</td><td>Agile, less stable; low wear</td><td>Stable, secure; wear and drag</td></tr>
+    <tr><td>Front toe-in</td><td>Keen, nervous</td><td>Calm, slower to respond</td></tr>
+    <tr><td>Negative camber</td><td>Even wear, good braking</td><td>Cornering grip, shoulder wear</td></tr>
+    <tr><td>Caster</td><td>Light steering</td><td>Stable, strong self-centring</td></tr>
+  </table>
+  <p>For our saloon, the values in the table at the start of this module: a mild set-up that favours stability and tyre life.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Why does rear toe-in make a car feel more stable?</summary>
+    <p>Both rear tyres already run at a small slip angle. When the car is disturbed, the rear axle builds side force at once instead of after a delay.</p></details>
+  <details class="quiz"><summary>A customer complains that the front tyres wear on their inner edges. What do you check?</summary>
+    <p>Front toe first: toe-out wears inner edges fastest. Then camber, and ride height, since a sagging car gains negative camber and toe change.</p></details>
+  <details class="quiz"><summary>The bushing supplier changes the rubber and the front axle becomes softer along the car. Why might the static toe need revising?</summary>
+    <p>Under driving and braking forces the wheels now move to a different toe. The static value is chosen to compensate, so it must follow.</p></details>
+  <details class="quiz"><summary>What can be adjusted on the rear axle of our saloon in a workshop?</summary>
+    <p>Nothing. Toe and camber of a twist beam are fixed when it is manufactured.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 · Braking — Chassis Tuning</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../" data-module="9">
+<main class="deck">
+
+<section class="screen">
+  <p class="kicker">Module 9</p>
+  <h1>Braking</h1>
+  <p class="lead">Stopping distance sells cars, but the chassis engineer cares just as much about which axle reaches its limit first, and about what the car does when the driver brakes in a corner.</p>
+  <ul>
+    <li>Load transfer under braking</li>
+    <li>The ideal split between front and rear</li>
+    <li>Simulator: which axle locks first?</li>
+    <li>What ABS and EBD take care of</li>
+    <li>Stability, dive and pedal feel</li>
+  </ul>
+</section>
+
+<section class="screen">
+  <h2>Braking moves the load forward</h2>
+  <p>The braking force acts at the road; the car's mass sits half a metre above it. The result is a <span class="term">load transfer</span> from the rear axle to the front, in proportion to the <span class="term">deceleration</span>.</p>
+  <table>
+    <tr><th>Reference saloon</th><th>At rest</th><th>Braking at 1 g</th></tr>
+    <tr><td>Front axle</td><td class="num">55 % of the weight</td><td class="num">76 %</td></tr>
+    <tr><td>Rear axle</td><td class="num">45 %</td><td class="num">24 %</td></tr>
+  </table>
+  <p>The front tyres can then deliver three times the braking force of the rears. Hence large front discs and small rear ones.</p>
+  <details class="eq"><summary>Load transfer under braking</summary>
+    <p class="formula">\[ \Delta F_z = \frac{m \, a_x \, h}{L} \]</p>
+    <p>With centre of gravity height \(h\) and wheelbase \(L\). At 1 g: \( \dfrac{1350 \times 9.81 \times 0.55}{2.65} \approx 2\,750 \) N, a fifth of the car's weight.</p>
+  </details>
+</section>
+
+<section class="screen">
+  <h2>The ideal split, and the real one</h2>
+  <p>Ideally each axle would brake in proportion to the load it carries, so both reach the limit of grip together. But that proportion changes with deceleration, with load, and with the road.</p>
+  <p>The hardware gives a fixed split: disc sizes, piston sizes, pad friction. A fixed split can only be ideal at one deceleration.</p>
+  <p class="big">Away from that point, one axle locks first. It must be the front.</p>
+  <div class="cols">
+    <div class="card c1"><h3>Front locks first</h3><p>The car goes straight on and cannot be steered. Unpleasant, but stable: release the pedal and control returns.</p></div>
+    <div class="card c2"><h3>Rear locks first</h3><p>The rear tyres lose their side grip and the car spins. Very hard to recover.</p></div>
+  </div>
+  <aside class="note">This is the friction circle of module 1 at work: a tyre that is using all its grip to brake has none left to resist a sideways disturbance.</aside>
+</section>
+
+<section class="screen wide">
+  <h2>Simulator: which axle locks first?</h2>
+  <div data-sim="brake"></div>
+  <details class="quiz"><summary>Try this</summary>
+    <ol>
+      <li><b>Dry road</b>: the front needs slightly more grip than the rear, so it locks first, and nearly all the grip is used.</li>
+      <li><b>Wet road</b>: less deceleration, less load transfer. The front share is now too large and a fifth of the grip is wasted.</li>
+      <li><b>Fully laden</b>: more weight at the rear. A similar waste: the rear brakes could do much more.</li>
+      <li><b>Too much rear brake</b>: fine in gentle braking, but above about 0.5 g the rear locks first.</li>
+      <li>On the left chart, the installed split is a straight line and the ideal a curve. Where they cross, the split is perfect.</li>
+    </ol>
+  </details>
+  <aside class="note">Straight line, no ABS. Loads and forces are shown as shares of the car's weight so that the charts do not depend on mass.</aside>
+</section>
+
+<section class="screen">
+  <h2>What the electronics take care of</h2>
+  <ul>
+    <li><b><span class="term" data-key="abs">ABS</span></b> releases and reapplies pressure at each wheel to keep it turning, close to the peak of the tyre's grip. The car stays steerable.</li>
+    <li><b><span class="term" data-key="ebd">EBD</span></b> uses the same valves to hold back rear pressure as soon as the rear wheels slow more than the fronts. The installed split then follows the ideal curve from below, empty or laden, dry or wet.</li>
+  </ul>
+  <p>With EBD, the hardware is sized with a generous rear brake, and the electronics trim it. The waste seen in the simulator on wet roads and when laden is largely recovered.</p>
+  <div class="card">
+    <h3>What <span class="term" data-key="esc">ESC</span> changes for the chassis</h3>
+    <p>ESC brakes individual wheels to correct a slide. It is calibrated after the chassis is finished and is outside this course. Its existence still matters: because it catches the worst cases, the chassis can be tuned to be more agile than would have been acceptable without it.</p>
+    <p>The chassis must remain safe and predictable with the system switched off or degraded.</p>
+  </div>
+</section>
+
+<section class="screen">
+  <h2>Stability under braking</h2>
+  <table>
+    <tr><th>Situation</th><th>What happens</th><th>Which chassis choice helps</th></tr>
+    <tr><td>Straight line</td><td>The force pulls each wheel backwards on its bushings</td><td>Rear wheels going to <span class="term">toe-in</span> under braking force (module 3)</td></tr>
+    <tr><td><span class="term">Split-mu</span></td><td>More braking on the grippy side: the car is turned towards it</td><td>A small or negative <span class="term">scrub radius</span>: the steering turns itself the right way</td></tr>
+    <tr><td><span class="term">Braking in a turn</span></td><td>The rear axle is unloaded while it is still cornering</td><td>Rear grip in reserve, toe-in under load, front-biased brake split</td></tr>
+  </table>
+  <p>Braking in a turn is the hard case. The load leaves the rear axle, its tyres give less side force, and the car turns in more sharply than the driver asked.</p>
+  <aside class="note">A little of that is welcome: lifting or brushing the brake helps point the car into a corner. Too much and the car frightens ordinary drivers. Where to draw the line is a brand decision.</aside>
+</section>
+
+<section class="screen">
+  <h2>Dive, and the pedal</h2>
+  <div class="cols">
+    <div class="card"><h3><span class="term">Dive</span></h3>
+      <ul>
+        <li>The load transfer compresses the front springs and extends the rears</li>
+        <li><span class="term">Anti-dive</span> geometry (module 2) carries part of it through the links</li>
+        <li>Dampers set how quickly the nose goes down</li>
+        <li>Some dive is useful: it tells the driver how hard the car is braking</li>
+      </ul></div>
+    <div class="card"><h3><span class="term">Pedal feel</span></h3>
+      <ul>
+        <li>Dead travel before anything happens</li>
+        <li>Bite: how soon the deceleration builds</li>
+        <li>Then force and travel growing together, in proportion</li>
+        <li>Consistency when hot: resistance to <span class="term">fade</span></li>
+      </ul></div>
+  </div>
+  <p>Pedal feel comes from the <span class="term">brake booster</span>, the stiffness of hoses and <span class="term" data-key="caliper">calipers</span>, and the pads. On hybrid and electric cars the pedal must also hide the hand-over between <span class="term">regenerative braking</span> and the friction brakes.</p>
+</section>
+
+<section class="screen">
+  <h2>The trade-off</h2>
+  <table>
+    <tr><th></th><th>One way</th><th>The other way</th></tr>
+    <tr><td>Brake split</td><td>More front: stable, wastes rear grip</td><td>More rear: shorter stops, needs EBD</td></tr>
+    <tr><td>Disc size</td><td>Small: light, cheap, fits small wheels</td><td>Large: endurance, more unsprung mass</td></tr>
+    <tr><td>Pad friction</td><td>Low: progressive, quiet</td><td>High: strong bite, noise and dust</td></tr>
+    <tr><td>Anti-dive</td><td>Little: nose dives, supple over bumps</td><td>Much: flat, harsh when braking on rough roads</td></tr>
+    <tr><td>Pedal</td><td>Long and soft: easy to modulate</td><td>Short and firm: immediate, sporty</td></tr>
+  </table>
+  <p>For our saloon: about 78 % of the brake force at the front, trimmed by EBD, and a stop from 100 km/h in 35 to 38 m.</p>
+</section>
+
+<section class="screen">
+  <h2>Questions for the room</h2>
+  <details class="quiz"><summary>Why must the front axle lock before the rear?</summary>
+    <p>A locked axle has no side grip. Locked fronts leave the car stable but unsteerable; locked rears let it spin.</p></details>
+  <details class="quiz"><summary>The same car brakes on ice. Is its brake split too far forward or too far back?</summary>
+    <p>Too far forward. Deceleration is low, so little load moves to the front: the ideal split is close to the static weight split.</p></details>
+  <details class="quiz"><summary>A taller version of the car is planned, with the same brakes. What changes?</summary>
+    <p>A higher centre of gravity means more load transfer: the ideal split moves forward and the rear is more likely to lock first. The split, or the EBD calibration, must be reviewed.</p></details>
+  <details class="quiz"><summary>Why does braking in a corner tighten the car's line?</summary>
+    <p>Load leaves the rear axle and its tyres are also asked to brake, so they give less side force. The rear slips more: the balance shifts towards oversteer.</p></details>
+</section>
+
+</main>
+<script src="../assets/glossary.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/chart.js"></script>
+<script src="../assets/sim/ui.js"></script>
+<script src="../assets/sim/brake.js"></script>
+</body>
+</html>
